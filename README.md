@@ -29,13 +29,12 @@ My work moves from **research to prototype to deployable product**. I enjoy turn
 
 ## GitHub overview
 
-<div align="center">
-  <img height="170" src="https://github-readme-stats.vercel.app/api?username=k-anupam-sharma&show_icons=true&hide_border=true&bg_color=101010&title_color=F59E0B&icon_color=F97316&text_color=F8EAD0&ring_color=F59E0B&include_all_commits=true" alt="GitHub statistics" />
-  <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=k-anupam-sharma&layout=compact&hide_border=true&bg_color=101010&title_color=F59E0B&text_color=F8EAD0&langs_count=8" alt="Top languages" />
-</div>
+| GitHub statistics | Language distribution |
+|:---:|:---:|
+| [![GitHub statistics](https://github-readme-stats.vercel.app/api?username=k-anupam-sharma&show_icons=true&hide_border=true&border_radius=14&bg_color=101010&title_color=F59E0B&icon_color=F97316&text_color=F8EAD0&ring_color=F59E0B&include_all_commits=true&custom_title=GitHub%20Statistics)](https://github.com/k-anupam-sharma) | [![Top languages](https://github-readme-stats.vercel.app/api/top-langs/?username=k-anupam-sharma&layout=donut&hide_border=true&border_radius=14&bg_color=101010&title_color=F59E0B&text_color=F8EAD0&langs_count=8&custom_title=Top%20Languages)](https://github.com/k-anupam-sharma) |
 
 <p align="center">
-  <img src="https://streak-stats.demolab.com?user=k-anupam-sharma&theme=dark&hide_border=true&background=101010&ring=F59E0B&fire=F97316&currStreakLabel=F8EAD0" alt="GitHub contribution streak" />
+  <a href="https://github.com/k-anupam-sharma"><img src="https://streak-stats.demolab.com?user=k-anupam-sharma&theme=dark&hide_border=true&background=101010&ring=F59E0B&fire=F97316&currStreakLabel=F8EAD0&border_radius=14" alt="GitHub contribution streak" /></a>
 </p>
 
 ## Capabilities
@@ -148,9 +147,9 @@ Local MCP server that translates Entire Graph evidence into safer blast-radius r
 
 ## Contribution activity
 
-<p align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=k-anupam-sharma&bg_color=101010&color=F8EAD0&line=F59E0B&point=F97316&area=true&hide_border=true" alt="GitHub contribution activity" width="100%" />
-</p>
+<p align="center"><strong>Contribution activity over time</strong></p>
+
+[![GitHub contribution activity](https://github-readme-activity-graph.vercel.app/graph?username=k-anupam-sharma&bg_color=101010&color=F8EAD0&line=F59E0B&point=F97316&area=true&hide_border=true&radius=14&custom_title=Contribution%20Activity)](https://github.com/k-anupam-sharma)
 
 ## Connect
 
