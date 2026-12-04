@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./profile-banner.svg" alt="Cinematic animated AIML profile panel for Kamakhya Anupam Sharma" width="100%" />
+  <a href="./profile-video.mp4"><img src="./profile-video.gif" alt="Animated cinematic profile video for Kamakhya Anupam Sharma" width="100%" /></a>
 </div>
 
 <p align="center">
