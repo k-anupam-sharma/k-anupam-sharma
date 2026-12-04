@@ -1,83 +1,97 @@
-<svg width="1200" height="330" viewBox="0 0 1200 330" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg width="1200" height="380" viewBox="0 0 1200 380" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="sunset" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFF1C7"/><stop offset=".6" stop-color="#FFD38A"/><stop offset="1" stop-color="#F6A65B"/></linearGradient>
-    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#70A64A"/><stop offset="1" stop-color="#2F6535"/></linearGradient>
-    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFF8E7" stop-opacity=".96"/><stop offset="1" stop-color="#FFE2A9" stop-opacity=".93"/></linearGradient>
-    <filter id="soft"><feGaussianBlur stdDeviation="16"/></filter>
-    <pattern id="grain" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" stroke="#8B4A32" stroke-opacity=".09"/></pattern>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="380" gradientUnits="userSpaceOnUse"><stop stop-color="#090A0D"/><stop offset=".55" stop-color="#151313"/><stop offset="1" stop-color="#231611"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#F6C453"/><stop offset=".5" stop-color="#F59E0B"/><stop offset="1" stop-color="#F97316"/></linearGradient>
+    <linearGradient id="cream" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFF7E6"/><stop offset="1" stop-color="#F8DFA6"/></linearGradient>
+    <radialGradient id="core"><stop stop-color="#FFE8A3" stop-opacity=".52"/><stop offset=".5" stop-color="#F97316" stop-opacity=".18"/><stop offset="1" stop-color="#F97316" stop-opacity="0"/></radialGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="15"/></filter>
+    <filter id="glow"><feGaussianBlur stdDeviation="4"/></filter>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" stroke="#F8DFA6" stroke-opacity=".06"/></pattern>
     <style>
-      .pixel { shape-rendering:crispEdges; }
-      .cloud { animation:cloud 18s linear infinite; }
-      .cloud2 { animation:cloud2 25s linear infinite; }
-      .bob { animation:bob 3.6s ease-in-out infinite; transform-box:fill-box; transform-origin:center; }
-      .bob2 { animation:bob2 4.4s ease-in-out infinite; transform-box:fill-box; transform-origin:center; }
-      .spark { animation:spark 2.8s steps(2,end) infinite; transform-box:fill-box; transform-origin:center; }
-      .grass { animation:grass 2.2s ease-in-out infinite; transform-box:fill-box; transform-origin:bottom center; }
-      .blink { animation:blink 1.7s steps(2,end) infinite; }
-      @keyframes cloud { from{transform:translateX(-180px)} to{transform:translateX(1220px)} }
-      @keyframes cloud2 { from{transform:translateX(1180px)} to{transform:translateX(-220px)} }
-      @keyframes bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
-      @keyframes bob2 { 0%,100%{transform:translateY(0) rotate(0)} 50%{transform:translateY(5px) rotate(-4deg)} }
-      @keyframes spark { 0%,35%,100%{opacity:.2;transform:scale(.7) rotate(0)} 50%,75%{opacity:1;transform:scale(1.15) rotate(45deg)} }
-      @keyframes grass { 0%,100%{transform:rotate(-2deg)} 50%{transform:rotate(5deg)} }
-      @keyframes blink { 50%{opacity:.35} }
+      .sans { font-family:Inter,Segoe UI,Arial,sans-serif; }
+      .mono { font-family:'JetBrains Mono','Cascadia Mono',Consolas,monospace; }
+      .scene { animation-duration:16s; animation-timing-function:ease-in-out; animation-iteration-count:infinite; }
+      .scene1 { animation-name:scene1; }
+      .scene2 { animation-name:scene2; animation-delay:-12s; }
+      .scene3 { animation-name:scene3; animation-delay:-8s; }
+      .scene4 { animation-name:scene4; animation-delay:-4s; }
+      .orbit { animation:orbit 10s linear infinite; transform-box:fill-box; transform-origin:center; }
+      .orbit2 { animation:orbit2 7s linear infinite; transform-box:fill-box; transform-origin:center; }
+      .spin { animation:spin 12s linear infinite; transform-box:fill-box; transform-origin:center; }
+      .sweep { animation:sweep 4s linear infinite; }
+      .pulse { animation:pulse 2.6s ease-in-out infinite; transform-box:fill-box; transform-origin:center; }
+      .flicker { animation:flicker 3s steps(2,end) infinite; }
+      .dash { animation:dash 8s linear infinite; }
+      @keyframes scene1 { 0%,5%{opacity:0;transform:translateY(12px)} 9%,25%{opacity:1;transform:translateY(0)} 29%,100%{opacity:0;transform:translateY(-10px)} }
+      @keyframes scene2 { 0%,24%{opacity:0;transform:translateY(12px)} 29%,45%{opacity:1;transform:translateY(0)} 49%,100%{opacity:0;transform:translateY(-10px)} }
+      @keyframes scene3 { 0%,48%{opacity:0;transform:translateY(12px)} 53%,69%{opacity:1;transform:translateY(0)} 73%,100%{opacity:0;transform:translateY(-10px)} }
+      @keyframes scene4 { 0%,72%{opacity:0;transform:translateY(12px)} 77%,93%{opacity:1;transform:translateY(0)} 97%,100%{opacity:0;transform:translateY(-10px)} }
+      @keyframes orbit { to{transform:rotate(360deg)} }
+      @keyframes orbit2 { to{transform:rotate(-360deg)} }
+      @keyframes spin { to{transform:rotate(360deg)} }
+      @keyframes sweep { 0%{transform:translateX(-520px);opacity:0} 18%{opacity:.7} 75%{opacity:.7} 100%{transform:translateX(1400px);opacity:0} }
+      @keyframes pulse { 50%{transform:scale(1.22);opacity:.55} }
+      @keyframes flicker { 0%,42%,46%,100%{opacity:1} 44%,45%{opacity:.28} }
+      @keyframes dash { to{stroke-dashoffset:-240} }
     </style>
   </defs>
 
-  <!-- warm retro adventure background -->
-  <rect width="1200" height="330" rx="18" fill="url(#sunset)"/>
-  <rect width="1200" height="330" rx="18" fill="url(#grain)"/>
-  <circle cx="1010" cy="78" r="84" fill="#FFF3B0" fill-opacity=".62" filter="url(#soft)"/>
-  <circle cx="1010" cy="78" r="43" fill="#FFE27A"/>
-  <circle cx="1000" cy="68" r="43" fill="#FFF1C7" fill-opacity=".45"/>
+  <rect width="1200" height="380" rx="18" fill="url(#bg)"/>
+  <rect width="1200" height="380" rx="18" fill="url(#grid)"/>
+  <circle cx="965" cy="185" r="180" fill="url(#core)" filter="url(#blur)"/>
 
-  <!-- looping pixel clouds -->
-  <g class="cloud pixel" fill="#FFF8E7" fill-opacity=".82">
-    <rect x="90" y="62" width="78" height="18"/><rect x="108" y="50" width="43" height="30"/><rect x="138" y="57" width="48" height="23"/>
+  <!-- cinematic frame and motion rails -->
+  <path d="M28 46V28H46M1154 28H1172V46M1172 334V352H1154M46 352H28V334" stroke="#F59E0B" stroke-width="2"/>
+  <path d="M54 28H1146M28 68V312M1172 68V312M54 352H1146" stroke="#F8DFA6" stroke-opacity=".25" stroke-width="1" stroke-dasharray="3 12" class="dash"/>
+  <path class="sweep" d="M-300 44H820" stroke="url(#gold)" stroke-opacity=".35" stroke-width="2"/>
+  <text x="62" y="55" class="mono" fill="#F59E0B" font-size="11" letter-spacing="2">AIML / PROFILE PANEL</text>
+  <text x="1051" y="55" class="mono" fill="#F8DFA6" fill-opacity=".58" font-size="10">00:16 LOOP</text>
+
+  <!-- persistent identity block -->
+  <text x="62" y="111" class="mono" fill="#F8DFA6" fill-opacity=".58" font-size="12">KAMAKHYA ANUPAM SHARMA</text>
+  <text x="62" y="164" class="sans" fill="url(#cream)" font-size="40" font-weight="800" letter-spacing="-1.2">KAMAKHYA ANUPAM SHARMA</text>
+  <text x="64" y="193" class="sans" fill="#F59E0B" font-size="16" font-weight="700" letter-spacing="2">XR &amp; SOFTWARE DEVELOPER</text>
+  <path d="M62 218H700" stroke="#F8DFA6" stroke-opacity=".22"/>
+  <text x="62" y="246" class="sans" fill="#F8DFA6" font-size="13" font-weight="600">3RD YEAR CSE (AIML)  ·  9× HACKATHON WINNER  ·  BANGALORE, INDIA</text>
+
+  <!-- animated information scenes -->
+  <g class="scene scene1">
+    <text x="62" y="286" class="mono" fill="#F97316" font-size="11" letter-spacing="1.4">FOCUS /</text>
+    <text x="143" y="286" class="sans" fill="#FFF7E6" font-size="16" font-weight="700">AI/ML  ·  COMPUTER VISION  ·  AR/XR  ·  ANDROID</text>
+    <text x="62" y="313" class="sans" fill="#C9B58C" font-size="13">Building practical systems where intelligence meets human impact.</text>
   </g>
-  <g class="cloud2 pixel" fill="#FFF8E7" fill-opacity=".7">
-    <rect x="820" y="42" width="80" height="16"/><rect x="845" y="30" width="44" height="28"/><rect x="875" y="37" width="47" height="21"/>
+  <g class="scene scene2">
+    <text x="62" y="286" class="mono" fill="#F97316" font-size="11" letter-spacing="1.4">EXPERTISE /</text>
+    <text x="172" y="286" class="sans" fill="#FFF7E6" font-size="16" font-weight="700">FULL-STACK  ·  DEVELOPER TOOLING  ·  CYBERSECURITY</text>
+    <text x="62" y="313" class="sans" fill="#C9B58C" font-size="13">From research-grade models to reliable, deployable products.</text>
+  </g>
+  <g class="scene scene3">
+    <text x="62" y="286" class="mono" fill="#F97316" font-size="11" letter-spacing="1.4">FEATURED /</text>
+    <text x="165" y="286" class="sans" fill="#FFF7E6" font-size="15" font-weight="700">aidAR  ·  SMART BLINDSTICK  ·  BASECAMP</text>
+    <text x="62" y="313" class="sans" fill="#C9B58C" font-size="15" font-weight="700">CAMPUSCONNECT  ·  FINCOREAI  ·  DEVCHECK</text>
+  </g>
+  <g class="scene scene4">
+    <text x="62" y="286" class="mono" fill="#F97316" font-size="11" letter-spacing="1.4">STACK /</text>
+    <text x="138" y="286" class="sans" fill="#FFF7E6" font-size="15" font-weight="700">PYTHON  ·  TYPESCRIPT  ·  KOTLIN  ·  OPENCV  ·  YOLOV8</text>
+    <text x="62" y="313" class="sans" fill="#C9B58C" font-size="15" font-weight="700">THREE.JS  ·  FASTAPI  ·  SUPABASE  ·  MCP  ·  ENTIRE GRAPH</text>
   </g>
 
-  <!-- distant hills -->
-  <path d="M0 220L110 150L190 190L310 112L430 210L560 142L675 214L790 126L900 202L1030 132L1200 218V330H0V220Z" fill="#9C6B4A" fill-opacity=".56"/>
-  <path d="M0 242L124 190L220 226L335 166L470 242L602 184L726 242L850 171L980 236L1095 185L1200 226V330H0V242Z" fill="#D17A4B" fill-opacity=".72"/>
-  <path d="M0 263L120 224L238 256L365 212L492 270L622 226L752 264L882 210L1010 260L1128 222L1200 244V330H0V263Z" fill="url(#ground)"/>
-
-  <!-- simple pixel frame -->
-  <path d="M24 46V26H44M1156 26H1176V46M1176 284V304H1156M44 304H24V284" stroke="#743B2B" stroke-width="4"/>
-  <path d="M48 26H1152M24 64V266M1176 64V266M48 304H1152" stroke="#9A5A3A" stroke-opacity=".5" stroke-width="2" stroke-dasharray="4 10"/>
-
-  <!-- original pixel companion creatures -->
-  <g class="bob pixel">
-    <rect x="76" y="223" width="58" height="37" rx="8" fill="#C7473A"/>
-    <rect x="90" y="208" width="30" height="22" fill="#E45C3C"/>
-    <rect x="84" y="214" width="9" height="9" fill="#FFF1C7"/><rect x="116" y="214" width="9" height="9" fill="#FFF1C7"/>
-    <rect x="88" y="217" width="5" height="5" fill="#33231F"/><rect x="116" y="217" width="5" height="5" fill="#33231F"/>
-    <rect x="99" y="230" width="14" height="6" fill="#7A2C2B"/><rect x="67" y="241" width="13" height="8" fill="#E45C3C"/><rect x="133" y="241" width="13" height="8" fill="#E45C3C"/>
-    <path d="M78 218L65 205L82 209M125 212L139 199L132 220" stroke="#F7B267" stroke-width="7" stroke-linecap="square"/>
-  </g>
-  <g class="bob2 pixel">
-    <rect x="1046" y="230" width="70" height="35" rx="14" fill="#E5B83F"/>
-    <rect x="1060" y="208" width="42" height="29" fill="#F6D365"/>
-    <rect x="1065" y="215" width="8" height="8" fill="#3C3226"/><rect x="1088" y="215" width="8" height="8" fill="#3C3226"/>
-    <rect x="1071" y="230" width="18" height="5" fill="#A86F32"/><rect x="1035" y="242" width="14" height="8" fill="#F6D365"/><rect x="1113" y="242" width="14" height="8" fill="#F6D365"/>
-    <path d="M1060 211L1048 197M1100 211L1112 197" stroke="#C7473A" stroke-width="8" stroke-linecap="square"/>
+  <!-- AI core panel -->
+  <g transform="translate(930 188)">
+    <circle r="122" stroke="#F59E0B" stroke-opacity=".18" stroke-width="1" stroke-dasharray="2 10" class="orbit"/>
+    <circle r="92" stroke="#F8DFA6" stroke-opacity=".22" stroke-width="1" stroke-dasharray="3 8" class="orbit2"/>
+    <circle r="62" fill="#211812" stroke="#F59E0B" stroke-opacity=".62" stroke-width="2"/>
+    <circle r="46" fill="url(#core)" class="pulse"/>
+    <path d="M-26 -4L-8 -22L10 -4L30 -24M-30 22L-8 2L8 20L31 0" stroke="#FFF7E6" stroke-width="3" stroke-linecap="square" stroke-linejoin="bevel"/>
+    <circle cx="-26" cy="-4" r="5" fill="#F97316"/><circle cx="30" cy="-24" r="5" fill="#F6C453"/><circle cx="-30" cy="22" r="5" fill="#D94F3D"/><circle cx="31" cy="0" r="5" fill="#70A64A"/>
+    <text x="-27" y="56" class="sans" fill="#FFF7E6" font-size="17" font-weight="800">AI/ML</text>
+    <text x="-47" y="76" class="mono" fill="#F59E0B" font-size="9" letter-spacing="1">IMPACT ENGINE</text>
+    <g class="orbit"><circle cx="0" cy="-122" r="4" fill="#F6C453"/><circle cx="0" cy="122" r="3" fill="#F97316"/></g>
+    <g class="orbit2"><rect x="88" y="-3" width="7" height="7" fill="#D94F3D"/><rect x="-95" y="-3" width="7" height="7" fill="#70A64A"/></g>
   </g>
 
-  <!-- restrained professional nameplate -->
-  <rect x="254" y="94" width="692" height="142" rx="12" fill="#5B3028" fill-opacity=".17" filter="url(#soft)"/>
-  <rect x="240" y="82" width="692" height="142" rx="10" fill="url(#panel)" stroke="#743B2B" stroke-width="3"/>
-  <path d="M240 112H932" stroke="#C7473A" stroke-width="5"/>
-  <circle cx="264" cy="97" r="5" fill="#C7473A"/><circle cx="282" cy="97" r="5" fill="#F6B73C"/><circle cx="300" cy="97" r="5" fill="#70A64A"/>
-  <text x="340" y="107" font-family="Arial,Segoe UI,sans-serif" font-size="11" font-weight="700" letter-spacing="2" fill="#8B4A32">TRAINER PROFILE</text>
-  <text x="278" y="158" font-family="Arial,Segoe UI,sans-serif" font-size="39" font-weight="800" letter-spacing="-.7" fill="#3B2522">KAMAKHYA ANUPAM SHARMA</text>
-  <text x="280" y="193" font-family="Arial,Segoe UI,sans-serif" font-size="17" font-weight="700" letter-spacing="1" fill="#C7473A">XR &amp; SOFTWARE DEVELOPER</text>
-  <text x="280" y="214" font-family="Arial,Segoe UI,sans-serif" font-size="12" font-weight="600" letter-spacing="1" fill="#5F6D3A">AI/ML  ·  COMPUTER VISION  ·  FULL-STACK</text>
-
-  <!-- subtle collectibles and grass animation -->
-  <g class="spark pixel" fill="#FFF1C7"><path d="M186 109H192V119H202V125H192V135H186V125H176V119H186Z"/></g>
-  <g class="spark pixel" fill="#FFF1C7"><path d="M1000 224H1005V232H1013V237H1005V245H1000V237H992V232H1000Z"/></g>
-  <g class="grass pixel" fill="#B5D66A"><path d="M190 313H196V286H200V313H206V291H211V313H218V281H222V313Z"/><path d="M952 313H958V292H963V313H970V284H975V313H982V295H987V313Z"/></g>
-  <g fill="#FFF1C7" class="blink pixel"><rect x="224" y="277" width="4" height="4"/><rect x="1006" y="286" width="4" height="4"/><rect x="540" y="276" width="3" height="3"/></g>
+  <!-- bottom signal line -->
+  <path d="M62 342H1138" stroke="#F8DFA6" stroke-opacity=".2"/>
+  <path d="M62 342H360" stroke="url(#gold)" stroke-width="2" class="dash"/>
+  <g class="flicker"><circle cx="1110" cy="342" r="3" fill="#F59E0B"/><text x="1122" y="346" class="mono" fill="#C9B58C" font-size="9">ACTIVE</text></g>
 </svg>

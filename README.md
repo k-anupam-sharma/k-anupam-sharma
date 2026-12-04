@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./profile-banner.svg" alt="Warm retro pixel-adventure banner for Kamakhya Anupam Sharma" width="100%" />
+  <img src="./profile-banner.svg" alt="Cinematic animated AIML profile panel for Kamakhya Anupam Sharma" width="100%" />
 </div>
 
 <p align="center">
