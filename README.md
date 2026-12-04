@@ -3,156 +3,164 @@
 </div>
 
 <p align="center">
-  <a href="https://k-anupam-sharma-portfolio.vercel.app"><img src="https://img.shields.io/badge/Portfolio-8B5CF6?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio" /></a>
-  <a href="https://www.linkedin.com/in/kamakhya-anupam-sharma"><img src="https://img.shields.io/badge/LinkedIn-6D28D9?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
-  <a href="https://x.com/k_anupam_sharma"><img src="https://img.shields.io/badge/X-111827?style=for-the-badge&logo=x&logoColor=white" alt="X" /></a>
-  <img src="https://komarev.com/ghpvc/?username=k-anupam-sharma&style=for-the-badge&color=7C3AED" alt="Profile views" />
+  <a href="https://kasfolio.vercel.app/"><img src="https://img.shields.io/badge/Portfolio-Visit-1F2937?style=for-the-badge&logo=vercel&logoColor=F59E0B" alt="Portfolio" /></a>
+  <a href="https://www.linkedin.com/in/kamakhya-anupam-sharma"><img src="https://img.shields.io/badge/LinkedIn-Connect-1F2937?style=for-the-badge&logo=linkedin&logoColor=F59E0B" alt="LinkedIn" /></a>
+  <a href="https://x.com/k_anupam_sharma"><img src="https://img.shields.io/badge/X-Follow-1F2937?style=for-the-badge&logo=x&logoColor=F59E0B" alt="X" /></a>
+  <img src="https://komarev.com/ghpvc/?username=k-anupam-sharma&style=for-the-badge&color=F59E0B&label=PROFILE+VIEWS" alt="Profile views" />
 </p>
 
-## `> about.exe`
+# Kamakhya Anupam Sharma
 
-I’m **Kamakhya Anupam Sharma**, an **XR & software developer**, **9× hackathon winner**, full-stack builder, and third-year CSE (AIML) undergraduate at AMC Engineering College in Bangalore.
+<p align="center"><strong>XR &amp; Software Developer · AI/ML Builder · Full-Stack Engineer</strong></p>
 
-I like taking ideas from **research → prototype → deployable product**. My work sits at the intersection of **AI/ML, computer vision, mobile experiences, AR/XR, cybersecurity, and developer tooling** — with a focus on products that are useful in the real world.
+I am a third-year CSE (AIML) undergraduate at AMC Engineering College in Bangalore and a 9× hackathon winner. I build practical products at the intersection of artificial intelligence, computer vision, extended reality, Android, cybersecurity, and developer tooling.
 
-```text
-focus = ["AI + computer vision", "XR / AR", "Android", "full-stack systems", "developer tools"]
-currently = "turning ambitious ideas into reliable, human-centered software"
-```
+My work moves from **research to prototype to deployable product**. I enjoy turning complex models and systems into software that is useful, understandable, and ready for real-world use.
 
-## `> system.stats`
+## Profile at a glance
+
+<table>
+<tr>
+<td width="33%" valign="top"><strong>Focus</strong><br />AI/ML · Computer Vision<br />AR/XR · Android</td>
+<td width="33%" valign="top"><strong>Build style</strong><br />Research → Prototype<br />Prototype → Product</td>
+<td width="33%" valign="top"><strong>Based in</strong><br />Bangalore, India<br />Open to collaboration</td>
+</tr>
+</table>
+
+## GitHub overview
 
 <div align="center">
-  <img height="170" src="https://github-readme-stats.vercel.app/api?username=k-anupam-sharma&show_icons=true&hide_border=true&bg_color=0D0B18&title_color=C084FC&icon_color=A78BFA&text_color=E9D5FF&ring_color=8B5CF6&include_all_commits=true" alt="GitHub statistics" />
-  <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=k-anupam-sharma&layout=compact&hide_border=true&bg_color=0D0B18&title_color=C084FC&text_color=E9D5FF&langs_count=8" alt="Top languages" />
+  <img height="170" src="https://github-readme-stats.vercel.app/api?username=k-anupam-sharma&show_icons=true&hide_border=true&bg_color=101010&title_color=F59E0B&icon_color=F97316&text_color=F8EAD0&ring_color=F59E0B&include_all_commits=true" alt="GitHub statistics" />
+  <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=k-anupam-sharma&layout=compact&hide_border=true&bg_color=101010&title_color=F59E0B&text_color=F8EAD0&langs_count=8" alt="Top languages" />
 </div>
 
 <p align="center">
-  <img src="https://streak-stats.demolab.com?user=k-anupam-sharma&theme=midnight-purple&hide_border=true&background=0D0B18&ring=C084FC&fire=F0ABFC&currStreakLabel=E9D5FF" alt="GitHub contribution streak" />
+  <img src="https://streak-stats.demolab.com?user=k-anupam-sharma&theme=dark&hide_border=true&background=101010&ring=F59E0B&fire=F97316&currStreakLabel=F8EAD0" alt="GitHub contribution streak" />
 </p>
 
-## `> tech.load()`
+## Capabilities
 
-### Languages & platforms
+### Artificial intelligence and vision
+
+Computer vision pipelines, multi-agent systems, OCR, biometric recognition, digital twins, model integration, and explainable AI workflows.
+
+`YOLOv8` `OpenCV` `MTCNN` `FaceNet` `ONNX` `Tesseract OCR` `Gemini` `multi-agent AI`
+
+### XR, mobile, and product engineering
+
+Interactive 3D experiences, AR guidance, Android applications, real-time interfaces, backend APIs, and human-centered product design.
+
+`Three.js` `WebGL` `Blender` `Kotlin` `Jetpack Compose` `FastAPI` `Supabase` `WebSockets`
+
+### Developer tooling and systems
+
+AI-assisted development tools, structural code analysis, MCP servers, graph intelligence, cloud-connected applications, and deployable full-stack systems.
+
+`TypeScript` `Python` `Node.js` `MCP` `Entire Graph` `PostgreSQL` `Firebase` `Docker`
+
+## Technology stack
 
 <p>
+  <strong>Languages and platforms</strong><br />
   <img src="https://skillicons.dev/icons?i=ts,js,python,kotlin,java,cpp,c,html,css,android" alt="TypeScript, JavaScript, Python, Kotlin, Java, C++, C, HTML, CSS, Android" />
 </p>
 
-### AI, vision & XR
-
 <p>
+  <strong>AI, vision, and 3D</strong><br />
   <img src="https://skillicons.dev/icons?i=opencv,pytorch,blender,threejs,unity" alt="OpenCV, PyTorch, Blender, Three.js, Unity" />
-  <br />
-  <code>YOLOv8</code> <code>MTCNN</code> <code>FaceNet</code> <code>ONNX</code> <code>OCR</code> <code>WebGL</code> <code>multi-agent AI</code> <code>digital twins</code>
 </p>
-
-### Backend, data & developer tooling
 
 <p>
+  <strong>Backend, data, and tooling</strong><br />
   <img src="https://skillicons.dev/icons?i=nodejs,fastapi,supabase,firebase,postgres,docker,git,github,vscode" alt="Node.js, FastAPI, Supabase, Firebase, PostgreSQL, Docker, Git, GitHub, VS Code" />
-  <br />
-  <code>MCP</code> <code>Entire Graph</code> <code>WebSockets</code> <code>OpenStreetMap</code> <code>knowledge graphs</code>
 </p>
 
-## `> projects --featured`
+## Selected work
 
 <table>
 <tr>
 <td width="50%" valign="top">
 
-### 🩺 [aidAR](https://github.com/k-anupam-sharma/aidAR---Advanced-Medical-Emergency-Platform)
+### [aidAR](https://github.com/k-anupam-sharma/aidAR---Advanced-Medical-Emergency-Platform)
 
-**AI + AR medical intelligence platform** with a Three.js anatomy viewer, CPR and first-aid simulations, multi-agent diagnostics, digital-twin biometrics, and browser-native voice guidance.
+AI and AR medical intelligence platform with a Three.js anatomy viewer, CPR and first-aid simulations, multi-agent diagnostics, digital-twin biometrics, and browser-native voice guidance.
 
-`TypeScript` `Three.js` `WebGL` `FastAPI` `Python` `Gemini` `WebSocket`
-
-</td>
-<td width="50%" valign="top">
-
-### 🦯 [Smart BlindStick](https://github.com/k-anupam-sharma/Obstacle-Detection-for-Smart-BlindStick-hardware-MTCNN-Version)
-
-Real-time assistive computer vision for obstacle awareness, face recognition, traffic-light analysis, OCR, and non-blocking audio feedback.
-
-`Python` `YOLOv8` `OpenCV` `MTCNN` `FaceNet` `EasyOCR` `Raspberry Pi`
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-### ⛰️ [BaseCamp](https://github.com/k-anupam-sharma/BaseCamp---The-Volunteering-App)
-
-Modern Android volunteering platform connecting organizations and volunteers through event discovery, RSVP ticketing, QR check-in, chat, and gamified profiles.
-
-`Kotlin` `Jetpack Compose` `Supabase` `CameraX` `Hilt` `FCM`
+`TypeScript` `Three.js` `FastAPI` `Python` `Gemini`
 
 </td>
 <td width="50%" valign="top">
 
-### 🧭 [CampusConnect](https://github.com/k-anupam-sharma/CampusConnect)
+### [Smart BlindStick](https://github.com/k-anupam-sharma/Obstacle-Detection-for-Smart-BlindStick-hardware-MTCNN-Version)
 
-AI-powered campus networking app that matches students and faculty around research, skills, methodologies, and placement goals.
+Assistive computer vision system for obstacle awareness, face recognition, traffic-light analysis, OCR, and non-blocking audio feedback.
 
-`Kotlin` `Jetpack Compose` `Databricks Genie` `Supabase` `Android`
+`Python` `YOLOv8` `OpenCV` `MTCNN` `FaceNet`
 
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 
-### 💬 [FinCoreAI](https://github.com/k-anupam-sharma/FinCoreAI)
+### [BaseCamp](https://github.com/k-anupam-sharma/BaseCamp---The-Volunteering-App)
+
+Android volunteering platform connecting organizations and volunteers through event discovery, RSVP ticketing, QR check-in, chat, and gamified profiles.
+
+`Kotlin` `Jetpack Compose` `Supabase` `CameraX` `FCM`
+
+</td>
+<td width="50%" valign="top">
+
+### [CampusConnect](https://github.com/k-anupam-sharma/CampusConnect)
+
+AI-powered campus networking app matching students and faculty around shared research, skills, methodologies, and placement goals.
+
+`Kotlin` `Jetpack Compose` `Databricks Genie` `Supabase`
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### [FinCoreAI](https://github.com/k-anupam-sharma/FinCoreAI)
 
 WhatsApp financial intelligence assistant for invoice analysis, anomaly detection, risk assessment, forecasting, OCR, and explainable decisions.
 
-`TypeScript` `Python` `FastAPI` `Supabase` `Meta WhatsApp API` `OCR`
+`TypeScript` `Python` `FastAPI` `Supabase` `OCR`
 
 </td>
 <td width="50%" valign="top">
 
-### 🔍 [DevCheck](https://github.com/k-anupam-sharma/DevCheck)
+### [DevCheck](https://github.com/k-anupam-sharma/DevCheck)
 
-Local MCP server that translates Entire Graph evidence into safer, hedged blast-radius reports before AI-assisted code changes.
+Local MCP server that translates Entire Graph evidence into safer blast-radius reports before AI-assisted code changes.
 
-`TypeScript` `MCP` `Entire Graph` `Node.js` `static analysis`
+`TypeScript` `MCP` `Entire Graph` `Node.js`
 
 </td>
 </tr>
 </table>
 
-## `> expertise --map`
+## How I think about building
 
-```mermaid
-graph LR
-  AI[AI / ML] --> CV[Computer Vision]
-  AI --> Agents[Multi-agent systems]
-  XR[XR / AR] --> WebGL[WebGL + 3D]
-  Mobile[Android] --> Compose[Jetpack Compose]
-  Systems[Full-stack systems] --> APIs[FastAPI + Supabase]
-  Tooling[Developer tooling] --> MCP[MCP + graph intelligence]
-  CV --> Impact[Human-centered products]
-  Agents --> Impact
-  WebGL --> Impact
-  Compose --> Impact
-  APIs --> Impact
-  MCP --> Impact
-```
+- **Start with the user problem.** Technology should make the product more useful, not merely more complex.
+- **Make intelligence actionable.** Models and graphs matter most when they lead to a clear next step.
+- **Ship the whole system.** I care about the path from interface and model to API, deployment, and real-world feedback.
 
-## `> activity.log`
+## Contribution activity
 
 <p align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=k-anupam-sharma&bg_color=0D0B18&color=E9D5FF&line=A78BFA&point=F0ABFC&area=true&hide_border=true" alt="GitHub activity graph" width="100%" />
+  <img src="https://github-readme-activity-graph.vercel.app/graph?username=k-anupam-sharma&bg_color=101010&color=F8EAD0&line=F59E0B&point=F97316&area=true&hide_border=true" alt="GitHub contribution activity" width="100%" />
 </p>
 
-## `> connect --open`
+## Connect
 
 I’m open to interesting problems, ambitious collaborations, and building software with measurable impact.
 
 <p align="center">
-  <a href="https://k-anupam-sharma-portfolio.vercel.app"><img src="https://img.shields.io/badge/Portfolio-Explore_more-7C3AED?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio" /></a>
-  <a href="https://www.linkedin.com/in/kamakhya-anupam-sharma"><img src="https://img.shields.io/badge/LinkedIn-Connect-6D28D9?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
+  <a href="https://kasfolio.vercel.app/"><img src="https://img.shields.io/badge/Portfolio-Explore-1F2937?style=for-the-badge&logo=vercel&logoColor=F59E0B" alt="Portfolio" /></a>
+  <a href="https://www.linkedin.com/in/kamakhya-anupam-sharma"><img src="https://img.shields.io/badge/LinkedIn-Connect-1F2937?style=for-the-badge&logo=linkedin&logoColor=F59E0B" alt="LinkedIn" /></a>
 </p>
 
 <div align="center">
-  <sub>Designed in pixels. Built for people. Updated by GitHub.</sub>
+  <sub>Building practical intelligence for the real world.</sub>
 </div>
