@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./profile-banner.svg" alt="Pixel-art animated profile banner for Kamakhya Anupam Sharma" width="100%" />
+  <img src="./profile-banner.svg" alt="Pixel-gamified animated profile banner for Kamakhya Anupam Sharma" width="100%" />
 </div>
 
 <p align="center">
