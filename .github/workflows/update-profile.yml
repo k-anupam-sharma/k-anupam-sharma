@@ -2,8 +2,8 @@ name: Sync GitHub Profile
 
 on:
   schedule:
-    # Automatically refresh profile metrics, contribution graph, and recent repos every 6 hours
-    - cron: "0 */6 * * *"
+    # Runs 4x every day including 00:05 IST (18:35 UTC) so account age and GitHub metrics update daily
+    - cron: "35 0,6,12,18 * * *"
   workflow_dispatch:
   repository_dispatch:
     types: [profile-update]
@@ -28,7 +28,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Update SVG cards and recent repository activity
+      - name: Update SVG overview cards and daily account age
         env:
           GITHUB_TOKEN: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
           GITHUB_USERNAME: ${{ github.repository_owner }}

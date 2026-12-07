@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """
-Auto-updates GitHub profile pixel-art SVG cards and README recent-activity section
-for @k-anupam-sharma using live GitHub data (GraphQL with token, or public REST/HTML fallback).
+Auto-updates GitHub profile pixel-art SVG cards for @k-anupam-sharma
+using live GitHub data (GraphQL with token, or public REST/HTML fallback).
 Zero external Python dependencies required.
 """
 
 from __future__ import annotations
 
+import calendar
 import datetime as dt
 import json
 import os
@@ -15,9 +16,11 @@ import urllib.request
 from pathlib import Path
 
 USERNAME = os.environ.get("GITHUB_USERNAME", "k-anupam-sharma")
+DEFAULT_CREATED_AT = "2024-09-05T15:43:20Z"
+IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
+
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS_DIR = ROOT / "assets"
-README_PATH = ROOT / "README.md"
 
 # Exact palette matched to profile-banner.gif
 BG = "#0C182E"
@@ -83,6 +86,7 @@ FONT_5X7 = {
     "/": ["00001", "00010", "00100", "00100", "01000", "10000", "00000"],
     "&": ["01100", "10010", "10100", "01000", "10101", "10010", "01101"],
     "*": ["000", "101", "010", "111", "010", "101", "000"],
+    "·": ["00", "00", "00", "11", "11", "00", "00"],
     "#": ["01010", "11111", "01010", "01010", "11111", "01010", "00000"],
     " ": ["000", "000", "000", "000", "000", "000", "000"],
 }
@@ -112,7 +116,6 @@ def svg_px_text(x: int, y: int, text: str, scale: int, fill: str, gap: int | Non
         gw = len(g[0])
         for r, row in enumerate(g):
             py = y + r * scale
-            # Merge horizontal runs of '1' into a single wide rect command for compact SVG
             c = 0
             while c < gw:
                 if row[c] == "1":
@@ -128,6 +131,34 @@ def svg_px_text(x: int, y: int, text: str, scale: int, fill: str, gap: int | Non
     if not cmds:
         return ""
     return f'  <path d="{"".join(cmds)}" fill="{fill}"/>'
+
+
+def compute_account_age(created_iso: str, today: dt.date | None = None) -> str:
+    """Compute exact calendar years, months, and days since account creation (IST)."""
+    if today is None:
+        today = dt.datetime.now(IST).date()
+    created_dt = dt.datetime.fromisoformat(created_iso.replace("Z", "+00:00")).astimezone(IST).date()
+    if today < created_dt:
+        return "0 YEARS, 0 MONTHS, 0 DAYS"
+
+    years = today.year - created_dt.year
+    months = today.month - created_dt.month
+    days = today.day - created_dt.day
+
+    if days < 0:
+        prev_month = today.month - 1 if today.month > 1 else 12
+        prev_year = today.year if today.month > 1 else today.year - 1
+        days += calendar.monthrange(prev_year, prev_month)[1]
+        months -= 1
+
+    if months < 0:
+        months += 12
+        years -= 1
+
+    y_lbl = "YEAR" if years == 1 else "YEARS"
+    m_lbl = "MONTH" if months == 1 else "MONTHS"
+    d_lbl = "DAY" if days == 1 else "DAYS"
+    return f"{years} {y_lbl}, {months} {m_lbl}, {days} {d_lbl}"
 
 
 def http_get(url: str, token: str | None = None, accept: str = "application/vnd.github+json") -> str:
@@ -207,16 +238,13 @@ def fetch_via_graphql(token: str) -> dict:
     query = """
     query($login: String!) {
       user(login: $login) {
+        createdAt
         followers { totalCount }
         repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC, orderBy: {field: PUSHED_AT, direction: DESC}) {
           totalCount
           nodes {
             name
-            description
-            url
             stargazerCount
-            pushedAt
-            primaryLanguage { name }
             languages(first: 8, orderBy: {field: SIZE, direction: DESC}) {
               edges { size node { name } }
             }
@@ -263,6 +291,7 @@ def fetch_via_graphql(token: str) -> dict:
     cur_s, long_s, cur_rng, long_rng = compute_streaks(days)
 
     return {
+        "created_at": u.get("createdAt") or DEFAULT_CREATED_AT,
         "public_repos": u["allPublicRepos"]["totalCount"],
         "original_repos": u["repositories"]["totalCount"],
         "followers": u["followers"]["totalCount"],
@@ -274,7 +303,6 @@ def fetch_via_graphql(token: str) -> dict:
         "longest_range": long_rng,
         "lang_bytes": lang_bytes,
         "weeks": weeks,
-        "recent_repos": [r for r in repos if r["name"].lower() != USERNAME.lower()],
     }
 
 
@@ -328,20 +356,8 @@ def fetch_via_public_fallback(token: str | None = None) -> dict:
     if cur_week:
         weeks.append(cur_week)
 
-    recent = []
-    for r in non_forks:
-        if r["name"].lower() == USERNAME.lower():
-            continue
-        recent.append({
-            "name": r["name"],
-            "description": r.get("description") or "",
-            "url": r["html_url"],
-            "stargazerCount": r.get("stargazers_count", 0),
-            "pushedAt": r.get("pushed_at", ""),
-            "primaryLanguage": {"name": r["language"]} if r.get("language") else None,
-        })
-
     return {
+        "created_at": user.get("created_at") or DEFAULT_CREATED_AT,
         "public_repos": user["public_repos"],
         "original_repos": len(non_forks),
         "followers": user["followers"],
@@ -353,7 +369,6 @@ def fetch_via_public_fallback(token: str | None = None) -> dict:
         "longest_range": long_rng,
         "lang_bytes": lang_bytes,
         "weeks": weeks,
-        "recent_repos": recent,
     }
 
 
@@ -365,7 +380,6 @@ def pixel_card_shell(w: int, h: int, title: str, badge: str) -> str:
     return "\n".join([
         f'  <rect width="{w}" height="{h}" fill="{BG}"/>',
         f'  <rect x="1" y="1" width="{w-2}" height="{h-2}" fill="none" stroke="{BORDER}" stroke-width="2"/>',
-        # Crisp pixel corner brackets matching profile-banner.gif
         f'  <path d="M1 14V1H14M{w-14} 1H{w-1}V14M{w-1} {h-14}V{h-1}H{w-14}M14 {h-1}H1V{h-14}" stroke="{CYAN}" stroke-width="2" stroke-linecap="square"/>',
         svg_px_text(24, 21, title, scale=3, fill=WHITE, gap=3),
         f'  <rect x="{bx}" y="{by}" width="{badge_w}" height="{bh}" fill="{PANEL}" stroke="{BORDER_CYAN}" stroke-width="2"/>',
@@ -375,8 +389,7 @@ def pixel_card_shell(w: int, h: int, title: str, badge: str) -> str:
 
 
 def build_stats_svg(data: dict) -> str:
-    w, h = 600, 224
-    # 2x2 pixel-bordered stat cards echoing the [9X HACKATHON WINNER] badge from profile-banner.gif
+    w, h = 600, 260
     items = [
         (str(data["total_contributions"]), "CONTRIBUTIONS", "LAST 12 MONTHS", CYAN),
         (str(data["public_repos"]), "PUBLIC REPOS", f"{data['original_repos']} ORIGINAL", WHITE),
@@ -385,20 +398,19 @@ def build_stats_svg(data: dict) -> str:
     ]
 
     box_w = 270
-    box_h = 62
+    box_h = 60
     gap_x = 12
     gap_y = 10
     start_x = 24
-    start_y = 74
+    start_y = 72
 
-    parts = [pixel_card_shell(w, h, "GITHUB STATS", "AUTO-SYNC")]
+    parts = [pixel_card_shell(w, h, "GITHUB STATS", "DAILY SYNC")]
     for idx, (val, title_lbl, sub_lbl, val_col) in enumerate(items):
         col_i = idx % 2
         row_i = idx // 2
         bx = start_x + col_i * (box_w + gap_x)
         by = start_y + row_i * (box_h + gap_y)
 
-        # Big pixel numeral on left (scale=4 -> 28px tall; drop to 3 if 4+ chars)
         num_scale = 3 if len(val) >= 4 else 4
         num_gap = num_scale
         num_w = measure_px(val, scale=num_scale, gap=num_gap)
@@ -407,13 +419,24 @@ def build_stats_svg(data: dict) -> str:
         parts.append(f'  <rect x="{bx}" y="{by}" width="{box_w}" height="{box_h}" fill="{PANEL}" stroke="{BORDER_PILL}" stroke-width="2"/>')
         parts.append(svg_px_text(bx + 14, ny, val, scale=num_scale, fill=val_col, gap=num_gap))
 
-        # Right column inside card: primary label (2x) + sub-label (2x muted)
         rx = bx + 14 + max(num_w, 54) + 14
-        # Keep label inside card cleanly
         lbl_gap = 1 if measure_px(title_lbl, 2, 2) > (bx + box_w - 8 - rx) else 2
         sub_gap = 1 if measure_px(sub_lbl, 2, 2) > (bx + box_w - 8 - rx) else 2
-        parts.append(svg_px_text(rx, by + 13, title_lbl, scale=2, fill=TEXT, gap=lbl_gap))
-        parts.append(svg_px_text(rx, by + 35, sub_lbl, scale=2, fill=MUTED, gap=sub_gap))
+        parts.append(svg_px_text(rx, by + 12, title_lbl, scale=2, fill=TEXT, gap=lbl_gap))
+        parts.append(svg_px_text(rx, by + 34, sub_lbl, scale=2, fill=MUTED, gap=sub_gap))
+
+    # Account Age footer pill (updated automatically every day!)
+    age_str = compute_account_age(data.get("created_at", DEFAULT_CREATED_AT))
+    prefix = "ACCOUNT AGE: "
+    fy = 212
+    fh = 30
+    parts.append(f'  <rect x="24" y="{fy}" width="552" height="{fh}" fill="{PANEL}" stroke="{BORDER_CYAN}" stroke-width="2"/>')
+    gap_f = 1 if measure_px(prefix + age_str, 2, 2) > 528 else 2
+    tot_w = measure_px(prefix + age_str, 2, gap_f)
+    fx = 24 + (552 - tot_w) // 2
+    pw = measure_px(prefix, 2, gap_f)
+    parts.append(svg_px_text(fx, fy + 8, prefix, scale=2, fill=TEXT, gap=gap_f))
+    parts.append(svg_px_text(fx + pw + gap_f, fy + 8, age_str, scale=2, fill=CYAN, gap=gap_f))
 
     return f'''<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" fill="none" xmlns="http://www.w3.org/2000/svg">
 {chr(10).join(parts)}
@@ -422,7 +445,7 @@ def build_stats_svg(data: dict) -> str:
 
 
 def build_languages_svg(data: dict) -> str:
-    w, h = 600, 224
+    w, h = 600, 260
     ignore = {"CSS", "Dockerfile", "Makefile", "Batchfile", "Shell"}
     filtered = [(k, v) for k, v in data["lang_bytes"].items() if k not in ignore and v > 0]
     if not filtered:
@@ -434,16 +457,15 @@ def build_languages_svg(data: dict) -> str:
     bar_colors = [CYAN, "#5EC2DA", "#3FA6C5", CYAN_DIM, MUTED]
     parts = [pixel_card_shell(w, h, "TOP LANGUAGES", "CODE BYTES")]
 
-    # Segmented pixel bar geometry (clean 8px blocks with 2px gaps inside 2px pixel-bordered meter)
     track_x = 166
     track_w = 326
     block_step = 10
     block_w = 8
-    total_blocks = 32  # 32 * 10 - 2 = 318px inside 326px track (4px inner padding)
+    total_blocks = 32
 
     for idx, (lang, bcount) in enumerate(top):
         pct = (bcount / total_b) * 100.0
-        ry = 76 + idx * 27
+        ry = 72 + idx * 26
         filled_blocks = max(1, int(round((pct / 100.0) * total_blocks)))
         col = bar_colors[idx % len(bar_colors)]
 
@@ -459,6 +481,19 @@ def build_languages_svg(data: dict) -> str:
         pct_str = f"{pct:.1f}%"
         pw = measure_px(pct_str, scale=2, gap=2)
         parts.append(svg_px_text(w - 24 - pw, ry + 3, pct_str, scale=2, fill=CYAN if idx == 0 else MUTED, gap=2))
+
+    # Matching footer pill for visual symmetry with GITHUB STATS card
+    top3 = " · ".join(lang.upper() for lang, _ in top[:3])
+    prefix = "CORE: "
+    fy = 212
+    fh = 30
+    parts.append(f'  <rect x="24" y="{fy}" width="552" height="{fh}" fill="{PANEL}" stroke="{BORDER_PILL}" stroke-width="2"/>')
+    gap_f = 1 if measure_px(prefix + top3, 2, 2) > 528 else 2
+    tot_w = measure_px(prefix + top3, 2, gap_f)
+    fx = 24 + (552 - tot_w) // 2
+    pw = measure_px(prefix, 2, gap_f)
+    parts.append(svg_px_text(fx, fy + 8, prefix, scale=2, fill=MUTED, gap=gap_f))
+    parts.append(svg_px_text(fx + pw + gap_f, fy + 8, top3, scale=2, fill=TEXT, gap=gap_f))
 
     return f'''<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" fill="none" xmlns="http://www.w3.org/2000/svg">
 {chr(10).join(parts)}
@@ -476,12 +511,10 @@ def build_activity_svg(data: dict) -> str:
     grid_y = 76
 
     parts = [pixel_card_shell(w, h, "CONTRIBUTION ACTIVITY", "52 WEEKS")]
-    # Pixel weekday labels (Mon, Wed, Fri)
     parts.append(svg_px_text(24, grid_y + 1 * step, "MON", scale=2, fill=MUTED, gap=2))
     parts.append(svg_px_text(24, grid_y + 3 * step, "WED", scale=2, fill=MUTED, gap=2))
     parts.append(svg_px_text(24, grid_y + 5 * step, "FRI", scale=2, fill=MUTED, gap=2))
 
-    # Group square pixel cells by color level for crisp, ultra-compact SVG
     level_cmds: list[list[str]] = [[] for _ in range(5)]
     active_days = 0
     for wi, wk in enumerate(weeks):
@@ -499,7 +532,6 @@ def build_activity_svg(data: dict) -> str:
         if cmds:
             parts.append(f'  <path d="{"".join(cmds)}" fill="{HEAT_COLORS[c_idx]}"/>')
 
-    # Right summary card aligned with heatmap (y = 76..198, height = 122)
     sx = 1022
     sw = 154
     parts.append(f'  <rect x="{sx}" y="76" width="{sw}" height="122" fill="{PANEL}" stroke="{BORDER_CYAN}" stroke-width="2"/>')
@@ -537,7 +569,7 @@ def main() -> None:
     print(
         f"Updated assets: {data['public_repos']} repos, "
         f"{data['total_contributions']} contribs, "
-        f"streak={data['current_streak']}d/{data['longest_streak']}d"
+        f"age={compute_account_age(data['created_at'])}"
     )
 
 
