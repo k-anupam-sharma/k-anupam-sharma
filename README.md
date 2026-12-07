@@ -1,5 +1,5 @@
 <div align="center">
-  <a href="./profile-video.mp4"><img src="./profile-video.gif" alt="Animated cinematic profile video for Kamakhya Anupam Sharma" width="100%" /></a>
+  <img src="./profile-banner.gif" alt="Animated pixel-art GitHub profile banner for Kamakhya Anupam Sharma" width="100%" />
 </div>
 
 <p align="center">
