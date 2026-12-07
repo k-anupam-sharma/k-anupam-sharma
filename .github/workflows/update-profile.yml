@@ -39,8 +39,8 @@ jobs:
           if [ -n "$(git status --porcelain)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add README.md assets/
-            git commit -m "chore: sync GitHub stats and recent activity"
+            git add assets/
+            git commit -m "chore: sync GitHub overview cards"
             git push
           else
             echo "Profile is already up to date."

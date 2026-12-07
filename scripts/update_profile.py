@@ -516,49 +516,6 @@ def build_activity_svg(data: dict) -> str:
 '''
 
 
-def build_recent_repos_markdown(data: dict) -> str:
-    repos = data["recent_repos"][:4]
-    if not repos:
-        return "_No recent public repositories found._"
-    lines = [
-        "| Repository | Description | Stack | Updated |",
-        "|:---|:---|:---|:---:|",
-    ]
-    for r in repos:
-        name = r["name"]
-        url = r["url"]
-        desc = (r.get("description") or "Active repository").replace("|", "\\|").strip()
-        if len(desc) > 88:
-            desc = desc[:85].rstrip() + "..."
-        lang = (r.get("primaryLanguage") or {}).get("name") or "—"
-        pushed = r.get("pushedAt", "")[:10] or "—"
-        stars = r.get("stargazerCount", 0)
-        star_txt = f" · ★ {stars}" if stars else ""
-        lines.append(f"| [**{name}**]({url}){star_txt} | {desc} | `{lang}` | `{pushed}` |")
-    return "\n".join(lines)
-
-
-def update_readme_auto_section(data: dict) -> None:
-    if not README_PATH.exists():
-        return
-    content = README_PATH.read_text(encoding="utf-8")
-    start_marker = "<!-- AUTO-ACTIVITY:START -->"
-    end_marker = "<!-- AUTO-ACTIVITY:END -->"
-    if start_marker not in content or end_marker not in content:
-        return
-
-    table_md = build_recent_repos_markdown(data)
-    replacement = f"{start_marker}\n{table_md}\n{end_marker}"
-    updated = re.sub(
-        re.escape(start_marker) + r".*?" + re.escape(end_marker),
-        replacement,
-        content,
-        flags=re.S,
-    )
-    if updated != content:
-        README_PATH.write_text(updated, encoding="utf-8")
-
-
 def main() -> None:
     token = os.environ.get("PROFILE_TOKEN") or os.environ.get("GITHUB_TOKEN")
     data = None
@@ -577,9 +534,8 @@ def main() -> None:
     (ASSETS_DIR / "github-stats.svg").write_text(build_stats_svg(data), encoding="utf-8")
     (ASSETS_DIR / "top-languages.svg").write_text(build_languages_svg(data), encoding="utf-8")
     (ASSETS_DIR / "contribution-activity.svg").write_text(build_activity_svg(data), encoding="utf-8")
-    update_readme_auto_section(data)
     print(
-        f"Updated assets & README: {data['public_repos']} repos, "
+        f"Updated assets: {data['public_repos']} repos, "
         f"{data['total_contributions']} contribs, "
         f"streak={data['current_streak']}d/{data['longest_streak']}d"
     )
