@@ -9,7 +9,7 @@
   <line x1="26" y1="68" x2="574" y2="68" stroke="#2C4461" stroke-width="1"/>
   <rect x="26" y="86" width="128" height="106" rx="4" fill="#112642" stroke="#3E7291" stroke-width="1"/>
   <text x="38" y="108" fill="#84D6E6" font-family="'Cascadia Mono',Consolas,monospace" font-size="10" letter-spacing="0.8">CONTRIBUTIONS</text>
-  <text x="38" y="150" fill="#84D6E6" font-family="'Segoe UI',Inter,Arial,sans-serif" font-size="30" font-weight="800">226</text>
+  <text x="38" y="150" fill="#84D6E6" font-family="'Segoe UI',Inter,Arial,sans-serif" font-size="30" font-weight="800">227</text>
   <text x="38" y="176" fill="#9AAAC2" font-family="'Segoe UI',Inter,Arial,sans-serif" font-size="10.5">Last 12 months</text>
   <rect x="166" y="86" width="128" height="106" rx="4" fill="#112642" stroke="#3E7291" stroke-width="1"/>
   <text x="178" y="108" fill="#84D6E6" font-family="'Cascadia Mono',Consolas,monospace" font-size="10" letter-spacing="0.8">PUBLIC REPOS</text>
@@ -21,6 +21,6 @@
   <text x="318" y="176" fill="#9AAAC2" font-family="'Segoe UI',Inter,Arial,sans-serif" font-size="10.5">Sep 11 – Sep 14</text>
   <rect x="446" y="86" width="128" height="106" rx="4" fill="#112642" stroke="#3E7291" stroke-width="1"/>
   <text x="458" y="108" fill="#84D6E6" font-family="'Cascadia Mono',Consolas,monospace" font-size="10" letter-spacing="0.8">CURRENT STREAK</text>
-  <text x="458" y="150" fill="#FFFFFF" font-family="'Segoe UI',Inter,Arial,sans-serif" font-size="30" font-weight="800">0d</text>
-  <text x="458" y="176" fill="#9AAAC2" font-family="'Segoe UI',Inter,Arial,sans-serif" font-size="10.5">3 ★ · 9 followers</text>
+  <text x="458" y="150" fill="#FFFFFF" font-family="'Segoe UI',Inter,Arial,sans-serif" font-size="30" font-weight="800">1d</text>
+  <text x="458" y="176" fill="#9AAAC2" font-family="'Segoe UI',Inter,Arial,sans-serif" font-size="10.5">1 ★ · 9 followers</text>
 </svg>

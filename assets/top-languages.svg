@@ -7,24 +7,24 @@
   <text x="26" y="53" fill="#9AAAC2" font-family="'Segoe UI',Inter,Arial,sans-serif" font-size="12">Weighted by code volume across original repositories</text>
   <text x="574" y="34" text-anchor="end" fill="#84D6E6" font-family="'Cascadia Mono','JetBrains Mono',Consolas,monospace" font-size="11" letter-spacing="1">NON-FORK REPOS</text>
   <line x1="26" y1="68" x2="574" y2="68" stroke="#2C4461" stroke-width="1"/>
-  <text x="26" y="105" fill="#E8F2FC" font-family="'Cascadia Mono',Consolas,monospace" font-size="12" font-weight="600">Python</text>
+  <text x="26" y="105" fill="#E8F2FC" font-family="'Cascadia Mono',Consolas,monospace" font-size="12" font-weight="600">TypeScript</text>
   <rect x="150" y="95" width="340" height="11" rx="2" fill="#112642" stroke="#2C4461" stroke-width="1"/>
-  <rect x="150" y="95" width="162" height="11" rx="2" fill="#84D6E6"/>
-  <text x="574" y="105" text-anchor="end" fill="#9AAAC2" font-family="'Cascadia Mono',Consolas,monospace" font-size="11.5">47.7%</text>
+  <rect x="150" y="95" width="150" height="11" rx="2" fill="#84D6E6"/>
+  <text x="574" y="105" text-anchor="end" fill="#9AAAC2" font-family="'Cascadia Mono',Consolas,monospace" font-size="11.5">44.0%</text>
   <text x="26" y="128" fill="#E8F2FC" font-family="'Cascadia Mono',Consolas,monospace" font-size="12" font-weight="600">JavaScript</text>
   <rect x="150" y="118" width="340" height="11" rx="2" fill="#112642" stroke="#2C4461" stroke-width="1"/>
-  <rect x="150" y="118" width="103" height="11" rx="2" fill="#5EC2DA"/>
-  <text x="574" y="128" text-anchor="end" fill="#9AAAC2" font-family="'Cascadia Mono',Consolas,monospace" font-size="11.5">30.4%</text>
-  <text x="26" y="151" fill="#E8F2FC" font-family="'Cascadia Mono',Consolas,monospace" font-size="12" font-weight="600">HTML</text>
+  <rect x="150" y="118" width="59" height="11" rx="2" fill="#5EC2DA"/>
+  <text x="574" y="128" text-anchor="end" fill="#9AAAC2" font-family="'Cascadia Mono',Consolas,monospace" font-size="11.5">17.3%</text>
+  <text x="26" y="151" fill="#E8F2FC" font-family="'Cascadia Mono',Consolas,monospace" font-size="12" font-weight="600">Python</text>
   <rect x="150" y="141" width="340" height="11" rx="2" fill="#112642" stroke="#2C4461" stroke-width="1"/>
-  <rect x="150" y="141" width="48" height="11" rx="2" fill="#3FA6C5"/>
-  <text x="574" y="151" text-anchor="end" fill="#9AAAC2" font-family="'Cascadia Mono',Consolas,monospace" font-size="11.5">14.3%</text>
+  <rect x="150" y="141" width="47" height="11" rx="2" fill="#3FA6C5"/>
+  <text x="574" y="151" text-anchor="end" fill="#9AAAC2" font-family="'Cascadia Mono',Consolas,monospace" font-size="11.5">13.8%</text>
   <text x="26" y="174" fill="#E8F2FC" font-family="'Cascadia Mono',Consolas,monospace" font-size="12" font-weight="600">Kotlin</text>
   <rect x="150" y="164" width="340" height="11" rx="2" fill="#112642" stroke="#2C4461" stroke-width="1"/>
-  <rect x="150" y="164" width="19" height="11" rx="2" fill="#2D7EA3"/>
-  <text x="574" y="174" text-anchor="end" fill="#9AAAC2" font-family="'Cascadia Mono',Consolas,monospace" font-size="11.5">5.7%</text>
-  <text x="26" y="197" fill="#E8F2FC" font-family="'Cascadia Mono',Consolas,monospace" font-size="12" font-weight="600">TypeScript</text>
+  <rect x="150" y="164" width="45" height="11" rx="2" fill="#2D7EA3"/>
+  <text x="574" y="174" text-anchor="end" fill="#9AAAC2" font-family="'Cascadia Mono',Consolas,monospace" font-size="11.5">13.1%</text>
+  <text x="26" y="197" fill="#E8F2FC" font-family="'Cascadia Mono',Consolas,monospace" font-size="12" font-weight="600">HTML</text>
   <rect x="150" y="187" width="340" height="11" rx="2" fill="#112642" stroke="#2C4461" stroke-width="1"/>
-  <rect x="150" y="187" width="8" height="11" rx="2" fill="#9AAAC2"/>
-  <text x="574" y="197" text-anchor="end" fill="#9AAAC2" font-family="'Cascadia Mono',Consolas,monospace" font-size="11.5">2.0%</text>
+  <rect x="150" y="187" width="40" height="11" rx="2" fill="#9AAAC2"/>
+  <text x="574" y="197" text-anchor="end" fill="#9AAAC2" font-family="'Cascadia Mono',Consolas,monospace" font-size="11.5">11.8%</text>
 </svg>
