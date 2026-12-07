@@ -2,8 +2,8 @@ name: Sync GitHub Profile
 
 on:
   schedule:
-    # Runs 4x every day including 00:05 IST (18:35 UTC) so account age and GitHub metrics update daily
-    - cron: "35 0,6,12,18 * * *"
+    # Runs every hour (at :35, including 00:05 IST / 18:35 UTC) for fast GitHub metrics & daily account age updates
+    - cron: "35 * * * *"
   workflow_dispatch:
   repository_dispatch:
     types: [profile-update]
