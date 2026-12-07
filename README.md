@@ -38,6 +38,7 @@
   <img src="./assets/icons/yolov8.svg" width="40" height="40" alt="YOLOv8" title="YOLOv8" />&nbsp;&nbsp;
   <img src="./assets/icons/onnx.svg" width="40" height="40" alt="ONNX" title="ONNX" />&nbsp;&nbsp;
   <img src="./assets/icons/gemini.svg" width="40" height="40" alt="Gemini" title="Gemini" />&nbsp;&nbsp;
+  <img src="./assets/icons/ollama.svg" width="40" height="40" alt="Ollama" title="Ollama" />&nbsp;&nbsp;
   <img src="./assets/icons/threejs.svg" width="40" height="40" alt="Three.js" title="Three.js" />&nbsp;&nbsp;
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/blender/blender-original.svg" width="40" height="40" alt="Blender" title="Blender" />&nbsp;&nbsp;
   <img src="./assets/icons/unity.svg" width="40" height="40" alt="Unity" title="Unity" />
@@ -64,6 +65,7 @@
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" width="40" height="40" alt="Docker" title="Docker" />&nbsp;&nbsp;
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg" width="40" height="40" alt="Linux" title="Linux" />&nbsp;&nbsp;
   <img src="./assets/icons/vercel.svg" width="40" height="40" alt="Vercel" title="Vercel" />&nbsp;&nbsp;
+  <img src="./assets/icons/render.svg" width="40" height="40" alt="Render" title="Render" />&nbsp;&nbsp;
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" width="40" height="40" alt="Git" title="Git" />&nbsp;&nbsp;
   <img src="./assets/icons/github.svg" width="40" height="40" alt="GitHub" title="GitHub" />
 </p>
