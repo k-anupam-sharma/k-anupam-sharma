@@ -1,165 +1,54 @@
 <div align="center">
-  <img src="./profile-banner.gif" alt="Animated pixel-art GitHub profile banner for Kamakhya Anupam Sharma" width="100%" />
+  <img src="./profile-banner.gif" alt="Kamakhya Anupam Sharma — XR & Software Developer" width="100%" />
 </div>
 
 <p align="center">
-  <a href="https://kasfolio.vercel.app/"><img src="https://img.shields.io/badge/Portfolio-Visit-1F2937?style=for-the-badge&logo=vercel&logoColor=F59E0B" alt="Portfolio" /></a>
-  <a href="https://www.linkedin.com/in/kamakhya-anupam-sharma"><img src="https://img.shields.io/badge/LinkedIn-Connect-1F2937?style=for-the-badge&logo=linkedin&logoColor=F59E0B" alt="LinkedIn" /></a>
-  <a href="https://x.com/k_anupam_sharma"><img src="https://img.shields.io/badge/X-Follow-1F2937?style=for-the-badge&logo=x&logoColor=F59E0B" alt="X" /></a>
-  <img src="https://komarev.com/ghpvc/?username=k-anupam-sharma&style=for-the-badge&color=F59E0B&label=PROFILE+VIEWS" alt="Profile views" />
+  <a href="https://kasfolio.vercel.app/"><img src="https://img.shields.io/badge/Portfolio-kasfolio.vercel.app-0C182E?style=for-the-badge&logo=vercel&logoColor=84D6E6&labelColor=112642" alt="Portfolio" /></a>
+  <a href="https://www.linkedin.com/in/kamakhya-anupam-sharma"><img src="https://img.shields.io/badge/LinkedIn-Connect-0C182E?style=for-the-badge&logo=linkedin&logoColor=84D6E6&labelColor=112642" alt="LinkedIn" /></a>
+  <a href="https://x.com/k_anupam_sharma"><img src="https://img.shields.io/badge/X-@k__anupam__sharma-0C182E?style=for-the-badge&logo=x&logoColor=84D6E6&labelColor=112642" alt="X" /></a>
+  <img src="https://komarev.com/ghpvc/?username=k-anupam-sharma&style=for-the-badge&color=3E7291&labelColor=112642&label=VIEWS" alt="Profile views" />
 </p>
-
-# Kamakhya Anupam Sharma
-
-<p align="center"><strong>XR &amp; Software Developer · AI/ML Builder · Full-Stack Engineer</strong></p>
-
-I am a third-year CSE (AIML) undergraduate at AMC Engineering College in Bangalore and a 9× hackathon winner. I build practical products at the intersection of artificial intelligence, computer vision, extended reality, Android, cybersecurity, and developer tooling.
-
-My work moves from **research to prototype to deployable product**. I enjoy turning complex models and systems into software that is useful, understandable, and ready for real-world use.
-
-## Profile at a glance
-
-<table>
-<tr>
-<td width="33%" valign="top"><strong>Focus</strong><br />AI/ML · Computer Vision<br />AR/XR · Android</td>
-<td width="33%" valign="top"><strong>Build style</strong><br />Research → Prototype<br />Prototype → Product</td>
-<td width="33%" valign="top"><strong>Based in</strong><br />Bangalore, India<br />Open to collaboration</td>
-</tr>
-</table>
-
-## GitHub overview
-
-| GitHub statistics | Language distribution |
-|:---:|:---:|
-| [![GitHub statistics](./assets/github-stats.svg)](https://github.com/k-anupam-sharma) | [![Top languages](./assets/top-languages.svg)](https://github.com/k-anupam-sharma) |
 
 <p align="center">
-  <a href="https://github.com/k-anupam-sharma"><img src="./assets/contribution-streak.svg" alt="GitHub contribution streak" width="720" /></a>
+  <strong>3rd-year CSE (AI/ML)</strong> undergrad at AMC Engineering College, Bangalore · <strong>9× Hackathon Winner</strong><br />
+  Turning research into deployable products across <strong>AI &amp; Vision</strong>, <strong>AR/XR</strong>, <strong>Android</strong>, and <strong>Developer Tooling</strong>.
 </p>
 
-## Capabilities
+---
 
-### Artificial intelligence and vision
+## Featured Work
 
-Computer vision pipelines, multi-agent systems, OCR, biometric recognition, digital twins, model integration, and explainable AI workflows.
+| Project | Focus | Stack |
+|:---|:---|:---|
+| [**aidAR**](https://github.com/k-anupam-sharma/aidAR---Advanced-Medical-Emergency-Platform) | AI + AR medical platform with Three.js anatomy, CPR guidance, and multi-agent diagnostics | `TypeScript` `Three.js` `FastAPI` `Gemini` |
+| [**Smart BlindStick**](https://github.com/k-anupam-sharma/Obstacle-Detection-for-Smart-BlindStick-hardware-MTCNN-Version) | Edge computer-vision assistive system for obstacle awareness, face recognition, and audio feedback | `Python` `YOLOv8` `OpenCV` `MTCNN` |
+| [**BaseCamp**](https://github.com/k-anupam-sharma/BaseCamp---The-Volunteering-App) | Android volunteering platform with event discovery, QR check-in, chat, and gamified profiles | `Kotlin` `Jetpack Compose` `Supabase` |
+| [**DevCheck**](https://github.com/k-anupam-sharma/DevCheck) | Local MCP server predicting code-change blast radius via Entire Graph intelligence | `TypeScript` `MCP` `Node.js` |
 
-`YOLOv8` `OpenCV` `MTCNN` `FaceNet` `ONNX` `Tesseract OCR` `Gemini` `multi-agent AI`
+---
 
-### XR, mobile, and product engineering
-
-Interactive 3D experiences, AR guidance, Android applications, real-time interfaces, backend APIs, and human-centered product design.
-
-`Three.js` `WebGL` `Blender` `Kotlin` `Jetpack Compose` `FastAPI` `Supabase` `WebSockets`
-
-### Developer tooling and systems
-
-AI-assisted development tools, structural code analysis, MCP servers, graph intelligence, cloud-connected applications, and deployable full-stack systems.
-
-`TypeScript` `Python` `Node.js` `MCP` `Entire Graph` `PostgreSQL` `Firebase` `Docker`
-
-## Technology stack
-
-<p>
-  <strong>Languages and platforms</strong><br />
-  <img src="https://skillicons.dev/icons?i=ts,js,python,kotlin,java,cpp,c,html,css,android" alt="TypeScript, JavaScript, Python, Kotlin, Java, C++, C, HTML, CSS, Android" />
-</p>
-
-<p>
-  <strong>AI, vision, and 3D</strong><br />
-  <img src="https://skillicons.dev/icons?i=opencv,pytorch,blender,threejs,unity" alt="OpenCV, PyTorch, Blender, Three.js, Unity" />
-</p>
-
-<p>
-  <strong>Backend, data, and tooling</strong><br />
-  <img src="https://skillicons.dev/icons?i=nodejs,fastapi,supabase,firebase,postgres,docker,git,github,vscode" alt="Node.js, FastAPI, Supabase, Firebase, PostgreSQL, Docker, Git, GitHub, VS Code" />
-</p>
-
-## Selected work
+## GitHub Overview
 
 <table>
-<tr>
-<td width="50%" valign="top">
-
-### [aidAR](https://github.com/k-anupam-sharma/aidAR---Advanced-Medical-Emergency-Platform)
-
-AI and AR medical intelligence platform with a Three.js anatomy viewer, CPR and first-aid simulations, multi-agent diagnostics, digital-twin biometrics, and browser-native voice guidance.
-
-`TypeScript` `Three.js` `FastAPI` `Python` `Gemini`
-
-</td>
-<td width="50%" valign="top">
-
-### [Smart BlindStick](https://github.com/k-anupam-sharma/Obstacle-Detection-for-Smart-BlindStick-hardware-MTCNN-Version)
-
-Assistive computer vision system for obstacle awareness, face recognition, traffic-light analysis, OCR, and non-blocking audio feedback.
-
-`Python` `YOLOv8` `OpenCV` `MTCNN` `FaceNet`
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-### [BaseCamp](https://github.com/k-anupam-sharma/BaseCamp---The-Volunteering-App)
-
-Android volunteering platform connecting organizations and volunteers through event discovery, RSVP ticketing, QR check-in, chat, and gamified profiles.
-
-`Kotlin` `Jetpack Compose` `Supabase` `CameraX` `FCM`
-
-</td>
-<td width="50%" valign="top">
-
-### [CampusConnect](https://github.com/k-anupam-sharma/CampusConnect)
-
-AI-powered campus networking app matching students and faculty around shared research, skills, methodologies, and placement goals.
-
-`Kotlin` `Jetpack Compose` `Databricks Genie` `Supabase`
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-### [FinCoreAI](https://github.com/k-anupam-sharma/FinCoreAI)
-
-WhatsApp financial intelligence assistant for invoice analysis, anomaly detection, risk assessment, forecasting, OCR, and explainable decisions.
-
-`TypeScript` `Python` `FastAPI` `Supabase` `OCR`
-
-</td>
-<td width="50%" valign="top">
-
-### [DevCheck](https://github.com/k-anupam-sharma/DevCheck)
-
-Local MCP server that translates Entire Graph evidence into safer blast-radius reports before AI-assisted code changes.
-
-`TypeScript` `MCP` `Entire Graph` `Node.js`
-
-</td>
-</tr>
+  <tr>
+    <td width="50%"><img src="./assets/github-stats.svg" alt="GitHub Stats" width="100%" /></td>
+    <td width="50%"><img src="./assets/top-languages.svg" alt="Top Languages" width="100%" /></td>
+  </tr>
 </table>
 
-## How I think about building
-
-- **Start with the user problem.** Technology should make the product more useful, not merely more complex.
-- **Make intelligence actionable.** Models and graphs matter most when they lead to a clear next step.
-- **Ship the whole system.** I care about the path from interface and model to API, deployment, and real-world feedback.
-
-## Contribution activity
-
-<p align="center"><strong>Contribution activity over time</strong></p>
-
-[![GitHub contribution activity](./assets/contribution-activity.svg)](https://github.com/k-anupam-sharma)
-
-## Connect
-
-I’m open to interesting problems, ambitious collaborations, and building software with measurable impact.
-
 <p align="center">
-  <a href="https://kasfolio.vercel.app/"><img src="https://img.shields.io/badge/Portfolio-Explore-1F2937?style=for-the-badge&logo=vercel&logoColor=F59E0B" alt="Portfolio" /></a>
-  <a href="https://www.linkedin.com/in/kamakhya-anupam-sharma"><img src="https://img.shields.io/badge/LinkedIn-Connect-1F2937?style=for-the-badge&logo=linkedin&logoColor=F59E0B" alt="LinkedIn" /></a>
+  <img src="./assets/contribution-activity.svg" alt="Contribution Activity" width="100%" />
 </p>
 
-<div align="center">
-  <sub>Building practical intelligence for the real world.</sub>
-</div>
+---
+
+## Recent Activity
+
+<!-- AUTO-ACTIVITY:START -->
+| Repository | Description | Stack | Updated |
+|:---|:---|:---|:---:|
+| [**QuadPromptWars**](https://github.com/k-anupam-sharma/QuadPromptWars) | An Android app that keeps track of different notifications and automatically flags al... | `Kotlin` | `2026-12-05` |
+| [**Portfolio**](https://github.com/k-anupam-sharma/Portfolio) | Hey! Feel free to checkout my portfolio. | `JavaScript` | `2026-12-04` |
+| [**VyapaarAI-ManusVersion**](https://github.com/k-anupam-sharma/VyapaarAI-ManusVersion) | Entire webapp and APK file of Vyapaar AI reconstructed using Manus 2.0 Max | `Python` | `2026-11-29` |
+| [**Vidhi-AI**](https://github.com/k-anupam-sharma/Vidhi-AI) | AI-powered Lawyer Agent that is trained on the Constitution of India. | `HTML` | `2026-11-08` |
+<!-- AUTO-ACTIVITY:END -->
