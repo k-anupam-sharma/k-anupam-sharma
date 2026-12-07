@@ -16,17 +16,6 @@
 
 ---
 
-## Featured Work
-
-| Project | Focus | Stack |
-|:---|:---|:---|
-| [**aidAR**](https://github.com/k-anupam-sharma/aidAR---Advanced-Medical-Emergency-Platform) | AI + AR medical platform with Three.js anatomy, CPR guidance, and multi-agent diagnostics | `TypeScript` `Three.js` `FastAPI` `Gemini` |
-| [**Smart BlindStick**](https://github.com/k-anupam-sharma/Obstacle-Detection-for-Smart-BlindStick-hardware-MTCNN-Version) | Edge computer-vision assistive system for obstacle awareness, face recognition, and audio feedback | `Python` `YOLOv8` `OpenCV` `MTCNN` |
-| [**BaseCamp**](https://github.com/k-anupam-sharma/BaseCamp---The-Volunteering-App) | Android volunteering platform with event discovery, QR check-in, chat, and gamified profiles | `Kotlin` `Jetpack Compose` `Supabase` |
-| [**DevCheck**](https://github.com/k-anupam-sharma/DevCheck) | Local MCP server predicting code-change blast radius via Entire Graph intelligence | `TypeScript` `MCP` `Node.js` |
-
----
-
 ## GitHub Overview
 
 <table>

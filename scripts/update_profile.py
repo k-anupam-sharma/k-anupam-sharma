@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Auto-updates GitHub profile SVG cards and README recent-activity section
+Auto-updates GitHub profile pixel-art SVG cards and README recent-activity section
 for @k-anupam-sharma using live GitHub data (GraphQL with token, or public REST/HTML fallback).
 Zero external Python dependencies required.
 """
@@ -8,11 +8,9 @@ Zero external Python dependencies required.
 from __future__ import annotations
 
 import datetime as dt
-import html
 import json
 import os
 import re
-import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -21,11 +19,13 @@ ROOT = Path(__file__).resolve().parent.parent
 ASSETS_DIR = ROOT / "assets"
 README_PATH = ROOT / "README.md"
 
-# Palette unified with profile-banner.gif
+# Exact palette matched to profile-banner.gif
 BG = "#0C182E"
-CARD = "#112642"
+PANEL = "#112642"
 BORDER = "#2C4461"
-BORDER_ACCENT = "#3E7291"
+BORDER_PILL = "#3E7291"
+BORDER_CYAN = "#56B2C8"
+DIVIDER = "#384862"
 CYAN = "#84D6E6"
 CYAN_MID = "#4FB3CF"
 CYAN_DIM = "#2D7EA3"
@@ -33,9 +33,101 @@ CYAN_DEEP = "#1D4B6E"
 WHITE = "#FFFFFF"
 TEXT = "#E8F2FC"
 MUTED = "#9AAAC2"
-DIM = "#647B99"
 
-HEAT_COLORS = [CARD, CYAN_DEEP, CYAN_DIM, CYAN_MID, CYAN]
+HEAT_COLORS = [PANEL, CYAN_DEEP, CYAN_DIM, CYAN_MID, CYAN]
+
+# Exact 5x7 pixel bitmap font matching profile-banner.gif
+FONT_5X7 = {
+    "A": ["01110", "10001", "10001", "11111", "10001", "10001", "10001"],
+    "B": ["11110", "10001", "10001", "11110", "10001", "10001", "11110"],
+    "C": ["01111", "10000", "10000", "10000", "10000", "10000", "01111"],
+    "D": ["11110", "10001", "10001", "10001", "10001", "10001", "11110"],
+    "E": ["11111", "10000", "10000", "11110", "10000", "10000", "11111"],
+    "F": ["11111", "10000", "10000", "11110", "10000", "10000", "10000"],
+    "G": ["01111", "10000", "10000", "10111", "10001", "10001", "01111"],
+    "H": ["10001", "10001", "10001", "11111", "10001", "10001", "10001"],
+    "I": ["11111", "00100", "00100", "00100", "00100", "00100", "11111"],
+    "J": ["00111", "00010", "00010", "00010", "10010", "10010", "01100"],
+    "K": ["10001", "10010", "10100", "11000", "10100", "10010", "10001"],
+    "L": ["10000", "10000", "10000", "10000", "10000", "10000", "11111"],
+    "M": ["10001", "11011", "10101", "10101", "10001", "10001", "10001"],
+    "N": ["10001", "11001", "10101", "10011", "10001", "10001", "10001"],
+    "O": ["01110", "10001", "10001", "10001", "10001", "10001", "01110"],
+    "P": ["11110", "10001", "10001", "11110", "10000", "10000", "10000"],
+    "Q": ["01110", "10001", "10001", "10001", "10101", "10010", "01101"],
+    "R": ["11110", "10001", "10001", "11110", "10100", "10010", "10001"],
+    "S": ["01111", "10000", "10000", "01110", "00001", "00001", "11110"],
+    "T": ["11111", "00100", "00100", "00100", "00100", "00100", "00100"],
+    "U": ["10001", "10001", "10001", "10001", "10001", "10001", "01110"],
+    "V": ["10001", "10001", "10001", "10001", "01010", "01010", "00100"],
+    "W": ["10001", "10001", "10001", "10101", "10101", "11011", "10001"],
+    "X": ["10001", "10001", "01010", "00100", "01010", "10001", "10001"],
+    "Y": ["10001", "10001", "01010", "00100", "00100", "00100", "00100"],
+    "Z": ["11111", "00001", "00010", "00100", "01000", "10000", "11111"],
+    "0": ["01110", "10011", "10101", "10101", "11001", "10001", "01110"],
+    "1": ["00100", "01100", "00100", "00100", "00100", "00100", "01110"],
+    "2": ["01110", "10001", "00001", "00110", "01000", "10000", "11111"],
+    "3": ["11110", "00001", "00001", "01110", "00001", "00001", "11110"],
+    "4": ["00010", "00110", "01010", "10010", "11111", "00010", "00010"],
+    "5": ["11111", "10000", "11110", "00001", "00001", "10001", "01110"],
+    "6": ["01110", "10000", "10000", "11110", "10001", "10001", "01110"],
+    "7": ["11111", "00001", "00010", "00100", "01000", "01000", "01000"],
+    "8": ["01110", "10001", "10001", "01110", "10001", "10001", "01110"],
+    "9": ["01110", "10001", "10001", "01111", "00001", "00001", "01110"],
+    ".": ["00", "00", "00", "00", "00", "11", "11"],
+    ",": ["00", "00", "00", "00", "01", "01", "10"],
+    "-": ["000", "000", "000", "111", "000", "000", "000"],
+    ":": ["0", "1", "0", "0", "0", "1", "0"],
+    "%": ["11001", "11010", "00100", "00100", "01011", "10011", "00000"],
+    "+": ["000", "010", "010", "111", "010", "010", "000"],
+    "/": ["00001", "00010", "00100", "00100", "01000", "10000", "00000"],
+    "&": ["01100", "10010", "10100", "01000", "10101", "10010", "01101"],
+    "*": ["000", "101", "010", "111", "010", "101", "000"],
+    "#": ["01010", "11111", "01010", "01010", "11111", "01010", "00000"],
+    " ": ["000", "000", "000", "000", "000", "000", "000"],
+}
+
+
+def measure_px(text: str, scale: int, gap: int | None = None) -> int:
+    if gap is None:
+        gap = scale
+    t = text.upper()
+    total = 0
+    for i, ch in enumerate(t):
+        g = FONT_5X7.get(ch, FONT_5X7[" "])
+        total += len(g[0]) * scale
+        if i < len(t) - 1:
+            total += gap
+    return total
+
+
+def svg_px_text(x: int, y: int, text: str, scale: int, fill: str, gap: int | None = None) -> str:
+    if gap is None:
+        gap = scale
+    t = text.upper()
+    cx = x
+    cmds: list[str] = []
+    for i, ch in enumerate(t):
+        g = FONT_5X7.get(ch, FONT_5X7[" "])
+        gw = len(g[0])
+        for r, row in enumerate(g):
+            py = y + r * scale
+            # Merge horizontal runs of '1' into a single wide rect command for compact SVG
+            c = 0
+            while c < gw:
+                if row[c] == "1":
+                    run = 1
+                    while c + run < gw and row[c + run] == "1":
+                        run += 1
+                    px = cx + c * scale
+                    cmds.append(f"M{px} {py}h{run * scale}v{scale}h-{run * scale}z")
+                    c += run
+                else:
+                    c += 1
+        cx += gw * scale + (gap if i < len(t) - 1 else 0)
+    if not cmds:
+        return ""
+    return f'  <path d="{"".join(cmds)}" fill="{fill}"/>'
 
 
 def http_get(url: str, token: str | None = None, accept: str = "application/vnd.github+json") -> str:
@@ -67,9 +159,8 @@ def graphql_query(query: str, variables: dict, token: str) -> dict:
 
 
 def compute_streaks(days: list[tuple[str, int]]) -> tuple[int, int, str, str]:
-    """Return (current_streak, longest_streak, current_range, longest_range) from sorted (YYYY-MM-DD, count)."""
     if not days:
-        return 0, 0, "No recent activity", "No streak yet"
+        return 0, 0, "NO ACTIVITY", "NONE YET"
 
     longest = 0
     longest_start = longest_end = ""
@@ -86,7 +177,6 @@ def compute_streaks(days: list[tuple[str, int]]) -> tuple[int, int, str, str]:
         else:
             cur = 0
 
-    # Current streak allows today (last day) to be 0 if yesterday had activity
     idx = len(days) - 1
     if idx >= 0 and days[idx][1] == 0:
         idx -= 1
@@ -100,16 +190,16 @@ def compute_streaks(days: list[tuple[str, int]]) -> tuple[int, int, str, str]:
 
     def fmt_range(s: str, e: str) -> str:
         if not s:
-            return "No active days"
-        ds = dt.date.fromisoformat(s).strftime("%b %d")
-        de = dt.date.fromisoformat(e).strftime("%b %d")
-        return ds if ds == de else f"{ds} – {de}"
+            return "NONE"
+        ds = dt.date.fromisoformat(s).strftime("%b %d").upper()
+        de = dt.date.fromisoformat(e).strftime("%b %d").upper()
+        return ds if ds == de else f"{ds}-{de}"
 
     return (
         current_streak,
         longest,
-        fmt_range(curr_start, curr_end) if current_streak > 0 else "Active soon",
-        fmt_range(longest_start, longest_end) if longest > 0 else "No streak yet",
+        fmt_range(curr_start, curr_end) if current_streak > 0 else "IDLE",
+        fmt_range(longest_start, longest_end) if longest > 0 else "NONE",
     )
 
 
@@ -125,7 +215,6 @@ def fetch_via_graphql(token: str) -> dict:
             description
             url
             stargazerCount
-            forkCount
             pushedAt
             primaryLanguage { name }
             languages(first: 8, orderBy: {field: SIZE, direction: DESC}) {
@@ -136,22 +225,7 @@ def fetch_via_graphql(token: str) -> dict:
         allPublicRepos: repositories(ownerAffiliations: OWNER, privacy: PUBLIC) {
           totalCount
         }
-        pinnedItems(first: 6, types: REPOSITORY) {
-          nodes {
-            ... on Repository {
-              name
-              description
-              url
-              stargazerCount
-              primaryLanguage { name }
-            }
-          }
-        }
         contributionsCollection {
-          totalCommitContributions
-          totalPullRequestContributions
-          totalIssueContributions
-          totalRepositoryContributions
           contributionCalendar {
             totalContributions
             weeks {
@@ -201,7 +275,6 @@ def fetch_via_graphql(token: str) -> dict:
         "lang_bytes": lang_bytes,
         "weeks": weeks,
         "recent_repos": [r for r in repos if r["name"].lower() != USERNAME.lower()],
-        "pinned_repos": u["pinnedItems"]["nodes"],
     }
 
 
@@ -209,7 +282,7 @@ def fetch_via_public_fallback(token: str | None = None) -> dict:
     user = json.loads(http_get(f"https://api.github.com/users/{USERNAME}", token))
     repos = json.loads(http_get(f"https://api.github.com/users/{USERNAME}/repos?per_page=100&sort=pushed", token))
     non_forks = [r for r in repos if not r.get("fork")]
-    total_stars = sum(r.get("stargazers_count", 0) for r in repos)
+    total_stars = sum(r.get("stargazers_count", 0) for r in non_forks)
 
     lang_bytes: dict[str, int] = {}
     for r in non_forks[:25]:
@@ -221,12 +294,10 @@ def fetch_via_public_fallback(token: str | None = None) -> dict:
             if r.get("language"):
                 lang_bytes[r["language"]] = lang_bytes.get(r["language"], 0) + 1
 
-    # Scrape public contributions calendar
     contrib_html = http_get(f"https://github.com/users/{USERNAME}/contributions", accept="text/html")
     heading = re.findall(r"([\d,]+)\s+contributions?\s+in\s+the\s+last\s+year", contrib_html)
     total_contribs = int(heading[0].replace(",", "")) if heading else 0
 
-    # Match tooltip id -> count, then parse each <td> tag regardless of attribute order
     tip_counts = {}
     for tid, cnt_txt in re.findall(r'for="([^"]+)"[^>]*>\s*(\d+|No)\s+contributions?\s+on\s+', contrib_html):
         tip_counts[tid] = 0 if cnt_txt == "No" else int(cnt_txt)
@@ -244,14 +315,12 @@ def fetch_via_public_fallback(token: str | None = None) -> dict:
         day_list.append((d_str, cnt, lvl))
 
     day_list.sort(key=lambda x: x[0])
-    days_for_streak = [(d, c) for d, c, _ in day_list]
-    cur_s, long_s, cur_rng, long_rng = compute_streaks(days_for_streak)
+    cur_s, long_s, cur_rng, long_rng = compute_streaks([(d, c) for d, c, _ in day_list])
 
-    # Group into calendar weeks (Sun-Sat or 7-day chunks aligned to Sunday)
     weeks: list[list[tuple[str, int, int]]] = []
     cur_week: list[tuple[str, int, int]] = []
     for d_str, cnt, lvl in day_list:
-        wd = dt.date.fromisoformat(d_str).weekday()  # Mon=0 .. Sun=6
+        wd = dt.date.fromisoformat(d_str).weekday()
         if wd == 6 and cur_week:
             weeks.append(cur_week)
             cur_week = []
@@ -285,59 +354,75 @@ def fetch_via_public_fallback(token: str | None = None) -> dict:
         "lang_bytes": lang_bytes,
         "weeks": weeks,
         "recent_repos": recent,
-        "pinned_repos": [],
     }
 
 
-def pixel_frame(w: int, h: int, title: str, subtitle: str, tag: str) -> str:
-    return f'''  <rect width="{w}" height="{h}" rx="8" fill="{BG}"/>
-  <rect x="1" y="1" width="{w-2}" height="{h-2}" rx="7" fill="none" stroke="{BORDER}" stroke-width="1.5"/>
-  <!-- Pixel corner brackets matching profile-banner.gif -->
-  <path d="M1 16V1H16M{w-16} 1H{w-1}V16M{w-1} {h-16}V{h-1}H{w-16}M16 {h-1}H1V{h-16}" stroke="{CYAN}" stroke-width="2" stroke-linecap="square"/>
-  <text x="26" y="34" fill="{WHITE}" font-family="'Cascadia Mono','JetBrains Mono',Consolas,monospace" font-size="16" font-weight="700" letter-spacing="1.2">{html.escape(title)}</text>
-  <text x="26" y="53" fill="{MUTED}" font-family="'Segoe UI',Inter,Arial,sans-serif" font-size="12">{html.escape(subtitle)}</text>
-  <text x="{w-26}" y="34" text-anchor="end" fill="{CYAN}" font-family="'Cascadia Mono','JetBrains Mono',Consolas,monospace" font-size="11" letter-spacing="1">{html.escape(tag)}</text>
-  <line x1="26" y1="68" x2="{w-26}" y2="68" stroke="{BORDER}" stroke-width="1"/>'''
+def pixel_card_shell(w: int, h: int, title: str, badge: str) -> str:
+    badge_w = measure_px(badge, scale=2, gap=2) + 20
+    bx = w - 24 - badge_w
+    by = 18
+    bh = 26
+    return "\n".join([
+        f'  <rect width="{w}" height="{h}" fill="{BG}"/>',
+        f'  <rect x="1" y="1" width="{w-2}" height="{h-2}" fill="none" stroke="{BORDER}" stroke-width="2"/>',
+        # Crisp pixel corner brackets matching profile-banner.gif
+        f'  <path d="M1 14V1H14M{w-14} 1H{w-1}V14M{w-1} {h-14}V{h-1}H{w-14}M14 {h-1}H1V{h-14}" stroke="{CYAN}" stroke-width="2" stroke-linecap="square"/>',
+        svg_px_text(24, 21, title, scale=3, fill=WHITE, gap=3),
+        f'  <rect x="{bx}" y="{by}" width="{badge_w}" height="{bh}" fill="{PANEL}" stroke="{BORDER_CYAN}" stroke-width="2"/>',
+        svg_px_text(bx + 10, by + 6, badge, scale=2, fill=CYAN, gap=2),
+        f'  <rect x="24" y="56" width="{w-48}" height="2" fill="{DIVIDER}"/>',
+    ])
 
 
 def build_stats_svg(data: dict) -> str:
-    w, h = 600, 220
-    contribs = f"{data['total_contributions']:,}"
-    repos = str(data["public_repos"])
-    stars = str(data["total_stars"])
-    followers = str(data["followers"])
-    cur_s = f"{data['current_streak']}d"
-    long_s = f"{data['longest_streak']}d"
-
-    cells = [
-        ("CONTRIBUTIONS", contribs, "Last 12 months", CYAN),
-        ("PUBLIC REPOS", repos, f"{data['original_repos']} original builds", WHITE),
-        ("LONGEST STREAK", long_s, data["longest_range"], CYAN),
-        ("CURRENT STREAK", cur_s, f"{stars} ★ · {followers} followers", WHITE),
+    w, h = 600, 224
+    # 2x2 pixel-bordered stat cards echoing the [9X HACKATHON WINNER] badge from profile-banner.gif
+    items = [
+        (str(data["total_contributions"]), "CONTRIBUTIONS", "LAST 12 MONTHS", CYAN),
+        (str(data["public_repos"]), "PUBLIC REPOS", f"{data['original_repos']} ORIGINAL", WHITE),
+        (f"{data['longest_streak']}D", "LONGEST STREAK", data["longest_range"], CYAN),
+        (f"{data['current_streak']}D", "CURRENT STREAK", f"{data['followers']} FOLLOWERS", WHITE),
     ]
 
-    boxes = []
-    box_w = 128
-    gap = 12
-    start_x = 26
-    for i, (lbl, val, sub, val_col) in enumerate(cells):
-        bx = start_x + i * (box_w + gap)
-        boxes.append(f'''  <rect x="{bx}" y="86" width="{box_w}" height="106" rx="4" fill="{CARD}" stroke="{BORDER_ACCENT}" stroke-width="1"/>
-  <text x="{bx+12}" y="108" fill="{CYAN}" font-family="'Cascadia Mono',Consolas,monospace" font-size="10" letter-spacing="0.8">{html.escape(lbl)}</text>
-  <text x="{bx+12}" y="150" fill="{val_col}" font-family="'Segoe UI',Inter,Arial,sans-serif" font-size="30" font-weight="800">{html.escape(val)}</text>
-  <text x="{bx+12}" y="176" fill="{MUTED}" font-family="'Segoe UI',Inter,Arial,sans-serif" font-size="10.5">{html.escape(sub)}</text>''')
+    box_w = 270
+    box_h = 62
+    gap_x = 12
+    gap_y = 10
+    start_x = 24
+    start_y = 74
 
-    body = "\n".join(boxes)
+    parts = [pixel_card_shell(w, h, "GITHUB STATS", "AUTO-SYNC")]
+    for idx, (val, title_lbl, sub_lbl, val_col) in enumerate(items):
+        col_i = idx % 2
+        row_i = idx // 2
+        bx = start_x + col_i * (box_w + gap_x)
+        by = start_y + row_i * (box_h + gap_y)
+
+        # Big pixel numeral on left (scale=4 -> 28px tall; drop to 3 if 4+ chars)
+        num_scale = 3 if len(val) >= 4 else 4
+        num_gap = num_scale
+        num_w = measure_px(val, scale=num_scale, gap=num_gap)
+        ny = by + (box_h - 7 * num_scale) // 2
+
+        parts.append(f'  <rect x="{bx}" y="{by}" width="{box_w}" height="{box_h}" fill="{PANEL}" stroke="{BORDER_PILL}" stroke-width="2"/>')
+        parts.append(svg_px_text(bx + 14, ny, val, scale=num_scale, fill=val_col, gap=num_gap))
+
+        # Right column inside card: primary label (2x) + sub-label (2x muted)
+        rx = bx + 14 + max(num_w, 54) + 14
+        # Keep label inside card cleanly
+        lbl_gap = 1 if measure_px(title_lbl, 2, 2) > (bx + box_w - 8 - rx) else 2
+        sub_gap = 1 if measure_px(sub_lbl, 2, 2) > (bx + box_w - 8 - rx) else 2
+        parts.append(svg_px_text(rx, by + 13, title_lbl, scale=2, fill=TEXT, gap=lbl_gap))
+        parts.append(svg_px_text(rx, by + 35, sub_lbl, scale=2, fill=MUTED, gap=sub_gap))
+
     return f'''<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" fill="none" xmlns="http://www.w3.org/2000/svg">
-{pixel_frame(w, h, "GITHUB STATS", "Live public activity & consistency", "AUTO-SYNC")}
-{body}
+{chr(10).join(parts)}
 </svg>
 '''
 
 
 def build_languages_svg(data: dict) -> str:
-    w, h = 600, 220
-    # Filter out markup noise if needed, keep top 5 languages by code bytes
+    w, h = 600, 224
     ignore = {"CSS", "Dockerfile", "Makefile", "Batchfile", "Shell"}
     filtered = [(k, v) for k, v in data["lang_bytes"].items() if k not in ignore and v > 0]
     if not filtered:
@@ -346,68 +431,87 @@ def build_languages_svg(data: dict) -> str:
     top = filtered[:5]
     total_b = sum(v for _, v in top) or 1
 
-    bar_colors = [CYAN, "#5EC2DA", "#3FA6C5", "#2D7EA3", "#9AAAC2"]
-    rows_svg = []
-    bar_max_w = 340
+    bar_colors = [CYAN, "#5EC2DA", "#3FA6C5", CYAN_DIM, MUTED]
+    parts = [pixel_card_shell(w, h, "TOP LANGUAGES", "CODE BYTES")]
+
+    # Segmented pixel bar geometry (clean 8px blocks with 2px gaps inside 2px pixel-bordered meter)
+    track_x = 166
+    track_w = 326
+    block_step = 10
+    block_w = 8
+    total_blocks = 32  # 32 * 10 - 2 = 318px inside 326px track (4px inner padding)
+
     for idx, (lang, bcount) in enumerate(top):
         pct = (bcount / total_b) * 100.0
-        ry = 94 + idx * 23
-        fill_w = max(8, int(round((pct / 100.0) * bar_max_w)))
+        ry = 76 + idx * 27
+        filled_blocks = max(1, int(round((pct / 100.0) * total_blocks)))
         col = bar_colors[idx % len(bar_colors)]
-        rows_svg.append(f'''  <text x="26" y="{ry+11}" fill="{TEXT}" font-family="'Cascadia Mono',Consolas,monospace" font-size="12" font-weight="600">{html.escape(lang)}</text>
-  <rect x="150" y="{ry+1}" width="{bar_max_w}" height="11" rx="2" fill="{CARD}" stroke="{BORDER}" stroke-width="1"/>
-  <rect x="150" y="{ry+1}" width="{fill_w}" height="11" rx="2" fill="{col}"/>
-  <text x="574" y="{ry+11}" text-anchor="end" fill="{MUTED}" font-family="'Cascadia Mono',Consolas,monospace" font-size="11.5">{pct:.1f}%</text>''')
+
+        parts.append(svg_px_text(24, ry + 3, lang.upper(), scale=2, fill=TEXT, gap=2))
+        parts.append(f'  <rect x="{track_x}" y="{ry}" width="{track_w}" height="20" fill="{PANEL}" stroke="{BORDER_PILL}" stroke-width="2"/>')
+
+        seg_cmds = []
+        for b in range(filled_blocks):
+            sx = track_x + 4 + b * block_step
+            seg_cmds.append(f"M{sx} {ry + 4}h{block_w}v12h-{block_w}z")
+        parts.append(f'  <path d="{"".join(seg_cmds)}" fill="{col}"/>')
+
+        pct_str = f"{pct:.1f}%"
+        pw = measure_px(pct_str, scale=2, gap=2)
+        parts.append(svg_px_text(w - 24 - pw, ry + 3, pct_str, scale=2, fill=CYAN if idx == 0 else MUTED, gap=2))
 
     return f'''<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" fill="none" xmlns="http://www.w3.org/2000/svg">
-{pixel_frame(w, h, "TOP LANGUAGES", "Weighted by code volume across original repositories", "NON-FORK REPOS")}
-{chr(10).join(rows_svg)}
+{chr(10).join(parts)}
 </svg>
 '''
 
 
 def build_activity_svg(data: dict) -> str:
-    w, h = 1200, 228
-    weeks = data["weeks"][-52:]  # last 52 weeks
+    w, h = 1200, 224
+    weeks = data["weeks"][-52:]
     cell_sz = 14
     cell_gap = 4
     step = cell_sz + cell_gap
-    grid_x = 64
-    grid_y = 84
+    grid_x = 76
+    grid_y = 76
 
-    # Weekday labels
-    labels = f'''  <text x="26" y="{grid_y + 1*step + 11}" fill="{MUTED}" font-family="'Cascadia Mono',Consolas,monospace" font-size="10">MON</text>
-  <text x="26" y="{grid_y + 3*step + 11}" fill="{MUTED}" font-family="'Cascadia Mono',Consolas,monospace" font-size="10">WED</text>
-  <text x="26" y="{grid_y + 5*step + 11}" fill="{MUTED}" font-family="'Cascadia Mono',Consolas,monospace" font-size="10">FRI</text>'''
+    parts = [pixel_card_shell(w, h, "CONTRIBUTION ACTIVITY", "52 WEEKS")]
+    # Pixel weekday labels (Mon, Wed, Fri)
+    parts.append(svg_px_text(24, grid_y + 1 * step, "MON", scale=2, fill=MUTED, gap=2))
+    parts.append(svg_px_text(24, grid_y + 3 * step, "WED", scale=2, fill=MUTED, gap=2))
+    parts.append(svg_px_text(24, grid_y + 5 * step, "FRI", scale=2, fill=MUTED, gap=2))
 
-    rects = []
+    # Group square pixel cells by color level for crisp, ultra-compact SVG
+    level_cmds: list[list[str]] = [[] for _ in range(5)]
     active_days = 0
     for wi, wk in enumerate(weeks):
         x = grid_x + wi * step
         for d_str, cnt, lvl in wk:
             if cnt > 0:
                 active_days += 1
-            wd = dt.date.fromisoformat(d_str).weekday()  # Mon=0 .. Sun=6
-            row_sun0 = (wd + 1) % 7  # Sun=0, Mon=1 .. Sat=6
+            wd = dt.date.fromisoformat(d_str).weekday()
+            row_sun0 = (wd + 1) % 7
             y = grid_y + row_sun0 * step
-            col = HEAT_COLORS[min(4, max(0, lvl))]
-            rects.append(f'<rect x="{x}" y="{y}" width="{cell_sz}" height="{cell_sz}" rx="2" fill="{col}"/>')
+            c_idx = min(4, max(0, lvl))
+            level_cmds[c_idx].append(f"M{x} {y}h{cell_sz}v{cell_sz}h-{cell_sz}z")
 
-    # Summary strip on right aligned cleanly with grid height (84..206 = 122px)
-    sx = 1020
-    summary = f'''  <rect x="{sx}" y="84" width="154" height="122" rx="4" fill="{CARD}" stroke="{BORDER_ACCENT}" stroke-width="1"/>
-  <text x="{sx+14}" y="108" fill="{CYAN}" font-family="'Cascadia Mono',Consolas,monospace" font-size="10" letter-spacing="0.8">YEARLY RHYTHM</text>
-  <text x="{sx+14}" y="148" fill="{WHITE}" font-family="'Segoe UI',Inter,Arial,sans-serif" font-size="30" font-weight="800">{data["total_contributions"]}</text>
-  <text x="{sx+14}" y="168" fill="{MUTED}" font-family="'Segoe UI',Inter,Arial,sans-serif" font-size="11">contributions</text>
-  <text x="{sx+14}" y="190" fill="{CYAN}" font-family="'Cascadia Mono',Consolas,monospace" font-size="10.5">{active_days} active days</text>'''
+    for c_idx, cmds in enumerate(level_cmds):
+        if cmds:
+            parts.append(f'  <path d="{"".join(cmds)}" fill="{HEAT_COLORS[c_idx]}"/>')
+
+    # Right summary card aligned with heatmap (y = 76..198, height = 122)
+    sx = 1022
+    sw = 154
+    parts.append(f'  <rect x="{sx}" y="76" width="{sw}" height="122" fill="{PANEL}" stroke="{BORDER_CYAN}" stroke-width="2"/>')
+    parts.append(svg_px_text(sx + 14, 90, "YEARLY", scale=2, fill=CYAN, gap=2))
+    c_str = str(data["total_contributions"])
+    c_scale = 4 if len(c_str) >= 4 else 5
+    parts.append(svg_px_text(sx + 14, 114, c_str, scale=c_scale, fill=WHITE, gap=c_scale))
+    parts.append(svg_px_text(sx + 14, 158, "CONTRIBS", scale=2, fill=MUTED, gap=2))
+    parts.append(svg_px_text(sx + 14, 176, f"{active_days} DAYS", scale=2, fill=CYAN, gap=2))
 
     return f'''<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" fill="none" xmlns="http://www.w3.org/2000/svg">
-{pixel_frame(w, h, "CONTRIBUTION ACTIVITY", "52-week public contribution calendar", "LIVE CALENDAR")}
-{labels}
-  <g>
-    {" ".join(rects)}
-  </g>
-{summary}
+{chr(10).join(parts)}
 </svg>
 '''
 
