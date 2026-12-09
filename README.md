@@ -19,7 +19,7 @@
 ## Tech Stack
 
 <p>
-  <strong>Primary</strong><br /><br />
+  <strong>Core Stack</strong><br /><br />
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" width="40" height="40" alt="TypeScript" title="TypeScript" />&nbsp;&nbsp;
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" width="40" height="40" alt="Python" title="Python" />&nbsp;&nbsp;
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" width="40" height="40" alt="JavaScript" title="JavaScript" />&nbsp;&nbsp;
@@ -47,7 +47,7 @@
 </p>
 
 <p>
-  <strong>Working Knowledge</strong><br /><br />
+  <strong>Proficient</strong><br /><br />
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/opencv/opencv-original.svg" width="40" height="40" alt="OpenCV" title="OpenCV" />&nbsp;&nbsp;
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pytorch/pytorch-original.svg" width="40" height="40" alt="PyTorch" title="PyTorch" />&nbsp;&nbsp;
   <img src="./assets/icons/onnx.svg" width="40" height="40" alt="ONNX" title="ONNX" />&nbsp;&nbsp;
@@ -58,7 +58,7 @@
 </p>
 
 <p>
-  <strong>Familiar</strong><br /><br />
+  <strong>Explored</strong><br /><br />
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jetpackcompose/jetpackcompose-original.svg" width="40" height="40" alt="Jetpack Compose" title="Jetpack Compose" />&nbsp;&nbsp;
   <img src="./assets/icons/yolov8.svg" width="40" height="40" alt="YOLOv8" title="YOLOv8" />&nbsp;&nbsp;
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/blender/blender-original.svg" width="40" height="40" alt="Blender" title="Blender" />&nbsp;&nbsp;
