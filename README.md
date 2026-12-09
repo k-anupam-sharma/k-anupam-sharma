@@ -72,18 +72,9 @@
 
 ## Hackathon Wins
 
-- 🏆 **1st Position** — Virtuovation 2.0 AR/VR Hackathon 2026, BNM Institute of Technology, Bangalore.
-- 🏆 **1st Position** — Build Bengaluru 2.0 Hackathon 2026, Newton School of Technology, Bangalore.
-- 🏆 **1st Position** — GenBLAZE Hackathon 2026, AMC Engineering College, Bangalore.
-- 🏆 **1st Position** — AI4SocialGood Ideathon 2026, AMC Engineering College, Bangalore.
-- 🥈 **2nd Position** — EUREKA Startup Pitching Ideathon 2026, AMC Engineering College, Bangalore.
-- 🥈 **2nd Position** — ImpactX 2026 National-Level Hackathon, RNS Institute of Technology, Bangalore.
-- 🥈 **2nd Position** — HACK ATTACK 2026, AMC Engineering College, Bangalore.
-- 🥉 **3rd Position** — Hacktoberfest Hack Day 2026, RV University, Bangalore.
-- 🥉 **3rd Position** — Build Bengaluru Hackathon 2026, Microsoft Luxor Office, Bangalore.
-- 🎖️ **4th Position** — CDS Idea 2022 National-Level Innovative Project Exhibition, Dayananda Sagar Pre-University College, Bangalore.
-- 🎖️ **Top 5** — Databricks Campus Hackathon 2026 (BMSCE Edition), BMS College of Engineering, Bangalore.
-- 🎖️ **Top 10** — Anveshana 2018 National Science and Engineering Exhibition, Shikshakara Sadana, Bangalore.
+<p align="center">
+  <img src="./assets/hackathon-wins.svg" alt="Hackathon Wins &amp; Honors" width="100%" />
+</p>
 
 ---
 
