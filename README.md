@@ -73,7 +73,7 @@
 ## Hackathon Wins
 
 <p align="center">
-  <img src="./assets/hackathon-wins.svg" alt="Hackathon Wins &amp; Honors" width="100%" />
+  <img src="./assets/hackathon-achievements.svg" alt="Hackathon Wins" width="100%" />
 </p>
 
 ---
