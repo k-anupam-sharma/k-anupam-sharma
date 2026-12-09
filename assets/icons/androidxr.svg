@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="40" height="40" role="img" aria-label="Android XR">
+  <rect width="48" height="48" rx="10" fill="#0C182E"/>
+  <path d="M16.5 14.5L13.8 9.8M31.5 14.5L34.2 9.8" stroke="#3DDC84" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M13 24C13 17.9 17.9 13 24 13C30.1 13 35 17.9 35 24V25H13V24Z" fill="#3DDC84"/>
+  <rect x="10" y="23" width="28" height="11" rx="5.5" fill="#112642" stroke="#84D6E6" stroke-width="2"/>
+  <path d="M17 28.5C17 27.1 18.1 26 19.5 26H21.5L24 29.5L26.5 26H28.5C29.9 26 31 27.1 31 28.5C31 29.9 29.9 31 28.5 31H26L24 28.2L22 31H19.5C18.1 31 17 29.9 17 28.5Z" fill="#84D6E6"/>
+</svg>
