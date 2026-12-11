@@ -2,8 +2,8 @@ name: Sync GitHub Profile
 
 on:
   schedule:
-    # Fastest GitHub Actions interval (every 5 minutes) for near-real-time GitHub metrics & daily account age
-    - cron: "*/5 * * * *"
+    # Off-peak 10-minute slots (:07/:17/...) avoid :00/:05 GitHub cron congestion drops
+    - cron: "7,17,27,37,47,57 * * * *"
   workflow_dispatch:
   repository_dispatch:
     types: [profile-update]

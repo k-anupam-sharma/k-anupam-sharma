@@ -308,12 +308,21 @@ def fetch_via_graphql(token: str) -> dict:
 
 def fetch_via_public_fallback(token: str | None = None) -> dict:
     user = json.loads(http_get(f"https://api.github.com/users/{USERNAME}", token))
-    repos = json.loads(http_get(f"https://api.github.com/users/{USERNAME}/repos?per_page=100&sort=pushed", token))
+    repos: list[dict] = []
+    page = 1
+    while True:
+        batch = json.loads(http_get(f"https://api.github.com/users/{USERNAME}/repos?per_page=100&page={page}&sort=pushed", token))
+        if not batch:
+            break
+        repos.extend(batch)
+        if len(batch) < 100:
+            break
+        page += 1
     non_forks = [r for r in repos if not r.get("fork")]
     total_stars = sum(r.get("stargazers_count", 0) for r in non_forks)
 
     lang_bytes: dict[str, int] = {}
-    for r in non_forks[:25]:
+    for r in non_forks:
         try:
             langs = json.loads(http_get(r["languages_url"], token))
             for k, v in langs.items():
@@ -404,7 +413,7 @@ def build_stats_svg(data: dict) -> str:
     start_x = 24
     start_y = 72
 
-    parts = [pixel_card_shell(w, h, "GITHUB STATS", "DAILY SYNC")]
+    parts = [pixel_card_shell(w, h, "GITHUB STATS", "AUTO SYNC")]
     for idx, (val, title_lbl, sub_lbl, val_col) in enumerate(items):
         col_i = idx % 2
         row_i = idx // 2
