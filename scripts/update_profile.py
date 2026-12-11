@@ -105,7 +105,15 @@ def measure_px(text: str, scale: int, gap: int | None = None) -> int:
     return total
 
 
-def svg_px_text(x: int, y: int, text: str, scale: int, fill: str, gap: int | None = None) -> str:
+def svg_px_text(
+    x: int,
+    y: int,
+    text: str,
+    scale: int,
+    fill: str,
+    gap: int | None = None,
+    cls: str = "",
+) -> str:
     if gap is None:
         gap = scale
     t = text.upper()
@@ -130,7 +138,8 @@ def svg_px_text(x: int, y: int, text: str, scale: int, fill: str, gap: int | Non
         cx += gw * scale + (gap if i < len(t) - 1 else 0)
     if not cmds:
         return ""
-    return f'  <path d="{"".join(cmds)}" fill="{fill}"/>'
+    cls_attr = f' class="{cls}"' if cls else ""
+    return f'  <path{cls_attr} d="{"".join(cmds)}" fill="{fill}"/>'
 
 
 def compute_account_age(created_iso: str, today: dt.date | None = None) -> str:
@@ -387,12 +396,23 @@ def pixel_card_shell(w: int, h: int, title: str, badge: str) -> str:
     by = 18
     bh = 26
     return "\n".join([
+        """  <style>
+    @keyframes titleGlow { 0%, 100% { opacity: 1; } 50% { opacity: 0.78; } }
+    @keyframes badgePulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.58; } }
+    @keyframes statPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.76; } }
+    @keyframes barWave { 0%, 100% { opacity: 1; } 50% { opacity: 0.72; } }
+    .card-title { animation: titleGlow 3.8s ease-in-out infinite; }
+    .badge-text { animation: badgePulse 2.6s ease-in-out infinite; }
+    .stat-val { animation: statPulse 3.2s ease-in-out infinite; }
+    .age-val { animation: statPulse 3.6s ease-in-out infinite; }
+    .lang-bar { animation: barWave 3s ease-in-out infinite; }
+  </style>""",
         f'  <rect width="{w}" height="{h}" fill="{BG}"/>',
         f'  <rect x="1" y="1" width="{w-2}" height="{h-2}" fill="none" stroke="{BORDER}" stroke-width="2"/>',
         f'  <path d="M1 14V1H14M{w-14} 1H{w-1}V14M{w-1} {h-14}V{h-1}H{w-14}M14 {h-1}H1V{h-14}" stroke="{CYAN}" stroke-width="2" stroke-linecap="square"/>',
-        svg_px_text(24, 21, title, scale=3, fill=WHITE, gap=3),
+        svg_px_text(24, 21, title, scale=3, fill=WHITE, gap=3, cls="card-title"),
         f'  <rect x="{bx}" y="{by}" width="{badge_w}" height="{bh}" fill="{PANEL}" stroke="{BORDER_CYAN}" stroke-width="2"/>',
-        svg_px_text(bx + 10, by + 6, badge, scale=2, fill=CYAN, gap=2),
+        svg_px_text(bx + 10, by + 6, badge, scale=2, fill=CYAN, gap=2, cls="badge-text"),
         f'  <rect x="24" y="56" width="{w-48}" height="2" fill="{DIVIDER}"/>',
     ])
 
@@ -426,7 +446,7 @@ def build_stats_svg(data: dict) -> str:
         ny = by + (box_h - 7 * num_scale) // 2
 
         parts.append(f'  <rect x="{bx}" y="{by}" width="{box_w}" height="{box_h}" fill="{PANEL}" stroke="{BORDER_PILL}" stroke-width="2"/>')
-        parts.append(svg_px_text(bx + 14, ny, val, scale=num_scale, fill=val_col, gap=num_gap))
+        parts.append(svg_px_text(bx + 14, ny, val, scale=num_scale, fill=val_col, gap=num_gap, cls="stat-val"))
 
         rx = bx + 14 + max(num_w, 54) + 14
         lbl_gap = 1 if measure_px(title_lbl, 2, 2) > (bx + box_w - 8 - rx) else 2
@@ -445,7 +465,7 @@ def build_stats_svg(data: dict) -> str:
     fx = 24 + (552 - tot_w) // 2
     pw = measure_px(prefix, 2, gap_f)
     parts.append(svg_px_text(fx, fy + 8, prefix, scale=2, fill=TEXT, gap=gap_f))
-    parts.append(svg_px_text(fx + pw + gap_f, fy + 8, age_str, scale=2, fill=CYAN, gap=gap_f))
+    parts.append(svg_px_text(fx + pw + gap_f, fy + 8, age_str, scale=2, fill=CYAN, gap=gap_f, cls="age-val"))
 
     return f'''<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" fill="none" xmlns="http://www.w3.org/2000/svg">
 {chr(10).join(parts)}
@@ -485,7 +505,7 @@ def build_languages_svg(data: dict) -> str:
         for b in range(filled_blocks):
             sx = track_x + 4 + b * block_step
             seg_cmds.append(f"M{sx} {ry + 4}h{block_w}v12h-{block_w}z")
-        parts.append(f'  <path d="{"".join(seg_cmds)}" fill="{col}"/>')
+        parts.append(f'  <path class="lang-bar" style="animation-delay:{idx * 0.25:.2f}s" d="{"".join(seg_cmds)}" fill="{col}"/>')
 
         pct_str = f"{pct:.1f}%"
         pw = measure_px(pct_str, scale=2, gap=2)
@@ -547,7 +567,7 @@ def build_activity_svg(data: dict) -> str:
     parts.append(svg_px_text(sx + 14, 90, "YEARLY", scale=2, fill=CYAN, gap=2))
     c_str = str(data["total_contributions"])
     c_scale = 4 if len(c_str) >= 4 else 5
-    parts.append(svg_px_text(sx + 14, 114, c_str, scale=c_scale, fill=WHITE, gap=c_scale))
+    parts.append(svg_px_text(sx + 14, 114, c_str, scale=c_scale, fill=WHITE, gap=c_scale, cls="stat-val"))
     parts.append(svg_px_text(sx + 14, 158, "CONTRIBS", scale=2, fill=MUTED, gap=2))
     parts.append(svg_px_text(sx + 14, 176, f"{active_days} DAYS", scale=2, fill=CYAN, gap=2))
 
