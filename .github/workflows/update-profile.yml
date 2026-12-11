@@ -2,8 +2,8 @@ name: Sync GitHub Profile
 
 on:
   schedule:
-    # Runs every hour (at :35, including 00:05 IST / 18:35 UTC) for fast GitHub metrics & daily account age updates
-    - cron: "35 * * * *"
+    # Fastest GitHub Actions interval (every 5 minutes) for near-real-time GitHub metrics & daily account age
+    - cron: "*/5 * * * *"
   workflow_dispatch:
   repository_dispatch:
     types: [profile-update]
@@ -16,23 +16,24 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: sync-profile
+  cancel-in-progress: true
+
 jobs:
   sync-profile:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout profile repository
         uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          fetch-depth: 1
 
       - name: Update SVG overview cards and daily account age
         env:
           GITHUB_TOKEN: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
           GITHUB_USERNAME: ${{ github.repository_owner }}
-        run: python scripts/update_profile.py
+        run: python3 scripts/update_profile.py
 
       - name: Commit and push updated profile files
         run: |
