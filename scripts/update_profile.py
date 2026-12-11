@@ -30,6 +30,7 @@ BORDER_PILL = "#3E7291"
 BORDER_CYAN = "#56B2C8"
 DIVIDER = "#384862"
 CYAN = "#84D6E6"
+CYAN_BRIGHT = "#B4F2FF"
 CYAN_MID = "#4FB3CF"
 CYAN_DIM = "#2D7EA3"
 CYAN_DEEP = "#1D4B6E"
@@ -105,6 +106,26 @@ def measure_px(text: str, scale: int, gap: int | None = None) -> int:
     return total
 
 
+def _glyph_cmds(x: int, y: int, ch: str, scale: int) -> tuple[int, list[str]]:
+    g = FONT_5X7.get(ch, FONT_5X7[" "])
+    gw = len(g[0])
+    cmds: list[str] = []
+    for r, row in enumerate(g):
+        py = y + r * scale
+        c = 0
+        while c < gw:
+            if row[c] == "1":
+                run = 1
+                while c + run < gw and row[c + run] == "1":
+                    run += 1
+                px = x + c * scale
+                cmds.append(f"M{px} {py}h{run * scale}v{scale}h-{run * scale}z")
+                c += run
+            else:
+                c += 1
+    return gw, cmds
+
+
 def svg_px_text(
     x: int,
     y: int,
@@ -120,26 +141,42 @@ def svg_px_text(
     cx = x
     cmds: list[str] = []
     for i, ch in enumerate(t):
-        g = FONT_5X7.get(ch, FONT_5X7[" "])
-        gw = len(g[0])
-        for r, row in enumerate(g):
-            py = y + r * scale
-            c = 0
-            while c < gw:
-                if row[c] == "1":
-                    run = 1
-                    while c + run < gw and row[c + run] == "1":
-                        run += 1
-                    px = cx + c * scale
-                    cmds.append(f"M{px} {py}h{run * scale}v{scale}h-{run * scale}z")
-                    c += run
-                else:
-                    c += 1
+        gw, c_cmds = _glyph_cmds(cx, y, ch, scale)
+        cmds.extend(c_cmds)
         cx += gw * scale + (gap if i < len(t) - 1 else 0)
     if not cmds:
         return ""
     cls_attr = f' class="{cls}"' if cls else ""
     return f'  <path{cls_attr} d="{"".join(cmds)}" fill="{fill}"/>'
+
+
+def svg_px_wave(
+    x: int,
+    y: int,
+    text: str,
+    scale: int,
+    fill: str,
+    gap: int | None = None,
+    buckets: int = 4,
+    cls_prefix: str = "tw",
+) -> str:
+    """Emit text partitioned left-to-right into discrete CSS classes for stepped pixel sweep animations."""
+    if gap is None:
+        gap = scale
+    t = text.upper()
+    n = max(1, len(t))
+    cx = x
+    groups: list[list[str]] = [[] for _ in range(buckets)]
+    for i, ch in enumerate(t):
+        gw, c_cmds = _glyph_cmds(cx, y, ch, scale)
+        b_idx = min(buckets - 1, (i * buckets) // n)
+        groups[b_idx].extend(c_cmds)
+        cx += gw * scale + (gap if i < len(t) - 1 else 0)
+    out = []
+    for b_idx, cmds in enumerate(groups):
+        if cmds:
+            out.append(f'  <path class="{cls_prefix} {cls_prefix}{b_idx}" d="{"".join(cmds)}" fill="{fill}"/>')
+    return "\n".join(out)
 
 
 def compute_account_age(created_iso: str, today: dt.date | None = None) -> str:
@@ -391,28 +428,105 @@ def fetch_via_public_fallback(token: str | None = None) -> dict:
 
 
 def pixel_card_shell(w: int, h: int, title: str, badge: str) -> str:
-    badge_w = measure_px(badge, scale=2, gap=2) + 20
+    badge_w = measure_px(badge, scale=2, gap=2) + 32
     bx = w - 24 - badge_w
     by = 18
     bh = 26
+    title_end_x = 24 + measure_px(title, scale=3, gap=3) + 9
+    spark_x1 = bx - 54
+    spark_x2 = bx - 28
     return "\n".join([
         """  <style>
-    @keyframes titleGlow { 0%, 100% { opacity: 1; } 50% { opacity: 0.78; } }
-    @keyframes badgePulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.58; } }
-    @keyframes statPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.76; } }
-    @keyframes barWave { 0%, 100% { opacity: 1; } 50% { opacity: 0.72; } }
-    .card-title { animation: titleGlow 3.8s ease-in-out infinite; }
-    .badge-text { animation: badgePulse 2.6s ease-in-out infinite; }
-    .stat-val { animation: statPulse 3.2s ease-in-out infinite; }
-    .age-val { animation: statPulse 3.6s ease-in-out infinite; }
-    .lang-bar { animation: barWave 3s ease-in-out infinite; }
+    @keyframes pxSweepWhite {
+      0%, 100% { fill: #FFFFFF; }
+      5% { fill: #84D6E6; }
+      10% { fill: #B4F2FF; }
+      15% { fill: #84D6E6; }
+      20% { fill: #FFFFFF; }
+    }
+    @keyframes pxSweepCyan {
+      0%, 100% { fill: #84D6E6; }
+      8% { fill: #B4F2FF; }
+      16% { fill: #FFFFFF; }
+      24% { fill: #84D6E6; }
+    }
+    @keyframes pxBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    @keyframes pxSpark {
+      0%, 100% { opacity: 0; }
+      15% { opacity: 0.65; }
+      30% { opacity: 1; }
+      45% { opacity: 0.55; }
+      60% { opacity: 0; }
+    }
+    @keyframes hudCorner {
+      0%, 100% { stroke: #84D6E6; }
+      33% { stroke: #4FB3CF; }
+      66% { stroke: #B4F2FF; }
+    }
+    @keyframes statBoxHi {
+      0%, 100% { stroke: #3E7291; }
+      12% { stroke: #84D6E6; }
+      22% { stroke: #B4F2FF; }
+      30% { stroke: #3E7291; }
+    }
+    @keyframes statNumHi {
+      0%, 100% { opacity: 1; }
+      12% { fill: #B4F2FF; }
+      22% { fill: #FFFFFF; }
+    }
+    @keyframes langBlockHi {
+      0%, 100% { opacity: 1; }
+      10% { fill: #B4F2FF; }
+      20% { fill: #FFFFFF; }
+      30% { opacity: 1; }
+    }
+    @keyframes heatTwinkle {
+      0%, 100% { opacity: 1; }
+      25% { opacity: 0.62; }
+      50% { opacity: 1; }
+      75% { opacity: 0.80; }
+    }
+    .tw { animation: pxSweepWhite 4.8s steps(1, end) infinite; }
+    .tw0 { animation-delay: 0s; }
+    .tw1 { animation-delay: 0.16s; }
+    .tw2 { animation-delay: 0.32s; }
+    .tw3 { animation-delay: 0.48s; }
+    .cw { animation: pxSweepCyan 5.2s steps(1, end) infinite; }
+    .cw0 { animation-delay: 0.2s; }
+    .cw1 { animation-delay: 0.36s; }
+    .cw2 { animation-delay: 0.52s; }
+    .cw3 { animation-delay: 0.68s; }
+    .px-cursor { animation: pxBlink 1.1s steps(1, end) infinite; }
+    .px-dot { animation: pxBlink 1.4s steps(1, end) infinite; }
+    .px-spark0 { animation: pxSpark 3.2s steps(1, end) infinite; }
+    .px-spark1 { animation: pxSpark 3.2s steps(1, end) infinite 1.4s; }
+    .hud-corners { animation: hudCorner 3.6s steps(1, end) infinite; }
+    .badge-text { animation: pxSweepCyan 4s steps(1, end) infinite 1s; }
+    .sb { animation: statBoxHi 6.4s steps(1, end) infinite; }
+    .sv { animation: statNumHi 6.4s steps(1, end) infinite; }
+    .s0 { animation-delay: 0s; }
+    .s1 { animation-delay: 1.6s; }
+    .s2 { animation-delay: 3.2s; }
+    .s3 { animation-delay: 4.8s; }
+    .lb { animation: langBlockHi 4.2s steps(1, end) infinite; }
+    .hm0 { animation: heatTwinkle 3.2s steps(1, end) infinite 0s; }
+    .hm1 { animation: heatTwinkle 3.2s steps(1, end) infinite 0.8s; }
+    .hm2 { animation: heatTwinkle 3.2s steps(1, end) infinite 1.6s; }
+    .hm3 { animation: heatTwinkle 3.2s steps(1, end) infinite 2.4s; }
   </style>""",
         f'  <rect width="{w}" height="{h}" fill="{BG}"/>',
         f'  <rect x="1" y="1" width="{w-2}" height="{h-2}" fill="none" stroke="{BORDER}" stroke-width="2"/>',
-        f'  <path d="M1 14V1H14M{w-14} 1H{w-1}V14M{w-1} {h-14}V{h-1}H{w-14}M14 {h-1}H1V{h-14}" stroke="{CYAN}" stroke-width="2" stroke-linecap="square"/>',
-        svg_px_text(24, 21, title, scale=3, fill=WHITE, gap=3, cls="card-title"),
+        f'  <path class="hud-corners" d="M1 14V1H14M{w-14} 1H{w-1}V14M{w-1} {h-14}V{h-1}H{w-14}M14 {h-1}H1V{h-14}" stroke="{CYAN}" stroke-width="2" stroke-linecap="square"/>',
+        svg_px_wave(24, 21, title, scale=3, fill=WHITE, gap=3, buckets=4, cls_prefix="tw"),
+        f'  <rect class="px-cursor" x="{title_end_x}" y="21" width="9" height="21" fill="{CYAN}"/>',
+        f'  <path class="px-spark0" d="M{spark_x1-2} 28h6v2h-6zM{spark_x1} 26h2v6h-2z" fill="{CYAN}"/>',
+        f'  <path class="px-spark1" d="M{spark_x2-2} 36h6v2h-6zM{spark_x2} 34h2v6h-2z" fill="{CYAN_BRIGHT}"/>',
         f'  <rect x="{bx}" y="{by}" width="{badge_w}" height="{bh}" fill="{PANEL}" stroke="{BORDER_CYAN}" stroke-width="2"/>',
-        svg_px_text(bx + 10, by + 6, badge, scale=2, fill=CYAN, gap=2, cls="badge-text"),
+        f'  <rect class="px-dot" x="{bx + 9}" y="{by + 11}" width="4" height="4" fill="{CYAN}"/>',
+        svg_px_text(bx + 20, by + 6, badge, scale=2, fill=CYAN, gap=2, cls="badge-text"),
         f'  <rect x="24" y="56" width="{w-48}" height="2" fill="{DIVIDER}"/>',
     ])
 
@@ -445,8 +559,8 @@ def build_stats_svg(data: dict) -> str:
         num_w = measure_px(val, scale=num_scale, gap=num_gap)
         ny = by + (box_h - 7 * num_scale) // 2
 
-        parts.append(f'  <rect x="{bx}" y="{by}" width="{box_w}" height="{box_h}" fill="{PANEL}" stroke="{BORDER_PILL}" stroke-width="2"/>')
-        parts.append(svg_px_text(bx + 14, ny, val, scale=num_scale, fill=val_col, gap=num_gap, cls="stat-val"))
+        parts.append(f'  <rect class="sb s{idx}" x="{bx}" y="{by}" width="{box_w}" height="{box_h}" fill="{PANEL}" stroke="{BORDER_PILL}" stroke-width="2"/>')
+        parts.append(svg_px_text(bx + 14, ny, val, scale=num_scale, fill=val_col, gap=num_gap, cls=f"sv s{idx}"))
 
         rx = bx + 14 + max(num_w, 54) + 14
         lbl_gap = 1 if measure_px(title_lbl, 2, 2) > (bx + box_w - 8 - rx) else 2
@@ -465,7 +579,7 @@ def build_stats_svg(data: dict) -> str:
     fx = 24 + (552 - tot_w) // 2
     pw = measure_px(prefix, 2, gap_f)
     parts.append(svg_px_text(fx, fy + 8, prefix, scale=2, fill=TEXT, gap=gap_f))
-    parts.append(svg_px_text(fx + pw + gap_f, fy + 8, age_str, scale=2, fill=CYAN, gap=gap_f, cls="age-val"))
+    parts.append(svg_px_wave(fx + pw + gap_f, fy + 8, age_str, scale=2, fill=CYAN, gap=gap_f, buckets=4, cls_prefix="cw"))
 
     return f'''<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" fill="none" xmlns="http://www.w3.org/2000/svg">
 {chr(10).join(parts)}
@@ -501,11 +615,15 @@ def build_languages_svg(data: dict) -> str:
         parts.append(svg_px_text(24, ry + 3, lang.upper(), scale=2, fill=TEXT, gap=2))
         parts.append(f'  <rect x="{track_x}" y="{ry}" width="{track_w}" height="20" fill="{PANEL}" stroke="{BORDER_PILL}" stroke-width="2"/>')
 
-        seg_cmds = []
+        seg_zones: list[list[str]] = [[] for _ in range(6)]
         for b in range(filled_blocks):
             sx = track_x + 4 + b * block_step
-            seg_cmds.append(f"M{sx} {ry + 4}h{block_w}v12h-{block_w}z")
-        parts.append(f'  <path class="lang-bar" style="animation-delay:{idx * 0.25:.2f}s" d="{"".join(seg_cmds)}" fill="{col}"/>')
+            z = min(5, (b * 6) // total_blocks)
+            seg_zones[z].append(f"M{sx} {ry + 4}h{block_w}v12h-{block_w}z")
+        for z, cmds in enumerate(seg_zones):
+            if cmds:
+                delay_s = idx * 0.22 + z * 0.12
+                parts.append(f'  <path class="lb" style="animation-delay:{delay_s:.2f}s" d="{"".join(cmds)}" fill="{col}"/>')
 
         pct_str = f"{pct:.1f}%"
         pw = measure_px(pct_str, scale=2, gap=2)
@@ -545,6 +663,7 @@ def build_activity_svg(data: dict) -> str:
     parts.append(svg_px_text(24, grid_y + 5 * step, "FRI", scale=2, fill=MUTED, gap=2))
 
     level_cmds: list[list[str]] = [[] for _ in range(5)]
+    active_twinkles: list[list[list[str]]] = [[[] for _ in range(4)] for _ in range(5)]
     active_days = 0
     for wi, wk in enumerate(weeks):
         x = grid_x + wi * step
@@ -555,19 +674,29 @@ def build_activity_svg(data: dict) -> str:
             row_sun0 = (wd + 1) % 7
             y = grid_y + row_sun0 * step
             c_idx = min(4, max(0, lvl))
-            level_cmds[c_idx].append(f"M{x} {y}h{cell_sz}v{cell_sz}h-{cell_sz}z")
+            cmd = f"M{x} {y}h{cell_sz}v{cell_sz}h-{cell_sz}z"
+            if c_idx == 0:
+                level_cmds[0].append(cmd)
+            else:
+                b_idx = (wi + row_sun0) % 4
+                active_twinkles[c_idx][b_idx].append(cmd)
 
-    for c_idx, cmds in enumerate(level_cmds):
-        if cmds:
-            parts.append(f'  <path d="{"".join(cmds)}" fill="{HEAT_COLORS[c_idx]}"/>')
+    if level_cmds[0]:
+        parts.append(f'  <path d="{"".join(level_cmds[0])}" fill="{HEAT_COLORS[0]}"/>')
+    for c_idx in range(1, 5):
+        for b_idx in range(4):
+            cmds = active_twinkles[c_idx][b_idx]
+            if cmds:
+                parts.append(f'  <path class="hm{b_idx}" d="{"".join(cmds)}" fill="{HEAT_COLORS[c_idx]}"/>')
 
     sx = 1022
     sw = 154
     parts.append(f'  <rect x="{sx}" y="76" width="{sw}" height="122" fill="{PANEL}" stroke="{BORDER_CYAN}" stroke-width="2"/>')
     parts.append(svg_px_text(sx + 14, 90, "YEARLY", scale=2, fill=CYAN, gap=2))
+    parts.append(f'  <rect class="px-dot" x="{sx + sw - 18}" y="94" width="4" height="4" fill="{CYAN}"/>')
     c_str = str(data["total_contributions"])
     c_scale = 4 if len(c_str) >= 4 else 5
-    parts.append(svg_px_text(sx + 14, 114, c_str, scale=c_scale, fill=WHITE, gap=c_scale, cls="stat-val"))
+    parts.append(svg_px_wave(sx + 14, 114, c_str, scale=c_scale, fill=WHITE, gap=c_scale, buckets=3, cls_prefix="tw"))
     parts.append(svg_px_text(sx + 14, 158, "CONTRIBS", scale=2, fill=MUTED, gap=2))
     parts.append(svg_px_text(sx + 14, 176, f"{active_days} DAYS", scale=2, fill=CYAN, gap=2))
 
