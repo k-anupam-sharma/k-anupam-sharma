@@ -489,38 +489,42 @@ def pixel_card_shell(w: int, h: int, title: str, badge: str) -> str:
       50% { opacity: 1; }
       75% { opacity: 0.80; }
     }
-    .tw { animation: pxSweepWhite 4.8s steps(1, end) infinite; }
+    .tw { animation: pxSweepWhite 3.8s steps(10, end) infinite; }
     .tw0 { animation-delay: 0s; }
-    .tw1 { animation-delay: 0.16s; }
-    .tw2 { animation-delay: 0.32s; }
-    .tw3 { animation-delay: 0.48s; }
-    .cw { animation: pxSweepCyan 5.2s steps(1, end) infinite; }
-    .cw0 { animation-delay: 0.2s; }
-    .cw1 { animation-delay: 0.36s; }
-    .cw2 { animation-delay: 0.52s; }
-    .cw3 { animation-delay: 0.68s; }
-    .px-cursor { animation: pxBlink 1.1s steps(1, end) infinite; }
-    .px-dot { animation: pxBlink 1.4s steps(1, end) infinite; }
-    .px-spark0 { animation: pxSpark 3.2s steps(1, end) infinite; }
-    .px-spark1 { animation: pxSpark 3.2s steps(1, end) infinite 1.4s; }
-    .hud-corners { animation: hudCorner 3.6s steps(1, end) infinite; }
-    .badge-text { animation: pxSweepCyan 4s steps(1, end) infinite 1s; }
-    .sb { animation: statBoxHi 6.4s steps(1, end) infinite; }
-    .sv { animation: statNumHi 6.4s steps(1, end) infinite; }
+    .tw1 { animation-delay: 0.08s; }
+    .tw2 { animation-delay: 0.16s; }
+    .tw3 { animation-delay: 0.24s; }
+    .tw4 { animation-delay: 0.32s; }
+    .tw5 { animation-delay: 0.40s; }
+    .cw { animation: pxSweepCyan 4.2s steps(10, end) infinite; }
+    .cw0 { animation-delay: 0.1s; }
+    .cw1 { animation-delay: 0.18s; }
+    .cw2 { animation-delay: 0.26s; }
+    .cw3 { animation-delay: 0.34s; }
+    .cw4 { animation-delay: 0.42s; }
+    .cw5 { animation-delay: 0.50s; }
+    .px-cursor { animation: pxBlink 1.0s steps(1, end) infinite; }
+    .px-dot { animation: pxBlink 1.2s steps(1, end) infinite; }
+    .px-spark0 { animation: pxSpark 3.0s steps(6, end) infinite; }
+    .px-spark1 { animation: pxSpark 3.0s steps(6, end) infinite 1.4s; }
+    .hud-corners { animation: hudCorner 3.2s steps(6, end) infinite; }
+    .badge-text { animation: pxSweepCyan 3.6s steps(8, end) infinite 0.8s; }
+    .sb { animation: statBoxHi 6.4s steps(8, end) infinite; }
+    .sv { animation: statNumHi 6.4s steps(8, end) infinite; }
     .s0 { animation-delay: 0s; }
     .s1 { animation-delay: 1.6s; }
     .s2 { animation-delay: 3.2s; }
     .s3 { animation-delay: 4.8s; }
-    .lb { animation: langBlockHi 4.2s steps(1, end) infinite; }
-    .hm0 { animation: heatTwinkle 3.2s steps(1, end) infinite 0s; }
-    .hm1 { animation: heatTwinkle 3.2s steps(1, end) infinite 0.8s; }
-    .hm2 { animation: heatTwinkle 3.2s steps(1, end) infinite 1.6s; }
-    .hm3 { animation: heatTwinkle 3.2s steps(1, end) infinite 2.4s; }
+    .lb { animation: langBlockHi 3.4s steps(8, end) infinite; }
+    .hm0 { animation: heatTwinkle 3.2s steps(6, end) infinite 0s; }
+    .hm1 { animation: heatTwinkle 3.2s steps(6, end) infinite 0.8s; }
+    .hm2 { animation: heatTwinkle 3.2s steps(6, end) infinite 1.6s; }
+    .hm3 { animation: heatTwinkle 3.2s steps(6, end) infinite 2.4s; }
   </style>""",
         f'  <rect width="{w}" height="{h}" fill="{BG}"/>',
         f'  <rect x="1" y="1" width="{w-2}" height="{h-2}" fill="none" stroke="{BORDER}" stroke-width="2"/>',
         f'  <path class="hud-corners" d="M1 14V1H14M{w-14} 1H{w-1}V14M{w-1} {h-14}V{h-1}H{w-14}M14 {h-1}H1V{h-14}" stroke="{CYAN}" stroke-width="2" stroke-linecap="square"/>',
-        svg_px_wave(24, 21, title, scale=3, fill=WHITE, gap=3, buckets=4, cls_prefix="tw"),
+        svg_px_wave(24, 21, title, scale=3, fill=WHITE, gap=3, buckets=6, cls_prefix="tw"),
         f'  <rect class="px-cursor" x="{title_end_x}" y="21" width="9" height="21" fill="{CYAN}"/>',
         f'  <path class="px-spark0" d="M{spark_x1-2} 28h6v2h-6zM{spark_x1} 26h2v6h-2z" fill="{CYAN}"/>',
         f'  <path class="px-spark1" d="M{spark_x2-2} 36h6v2h-6zM{spark_x2} 34h2v6h-2z" fill="{CYAN_BRIGHT}"/>',
@@ -579,7 +583,7 @@ def build_stats_svg(data: dict) -> str:
     fx = 24 + (552 - tot_w) // 2
     pw = measure_px(prefix, 2, gap_f)
     parts.append(svg_px_text(fx, fy + 8, prefix, scale=2, fill=TEXT, gap=gap_f))
-    parts.append(svg_px_wave(fx + pw + gap_f, fy + 8, age_str, scale=2, fill=CYAN, gap=gap_f, buckets=4, cls_prefix="cw"))
+    parts.append(svg_px_wave(fx + pw + gap_f, fy + 8, age_str, scale=2, fill=CYAN, gap=gap_f, buckets=6, cls_prefix="cw"))
 
     return f'''<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" fill="none" xmlns="http://www.w3.org/2000/svg">
 {chr(10).join(parts)}
@@ -615,14 +619,14 @@ def build_languages_svg(data: dict) -> str:
         parts.append(svg_px_text(24, ry + 3, lang.upper(), scale=2, fill=TEXT, gap=2))
         parts.append(f'  <rect x="{track_x}" y="{ry}" width="{track_w}" height="20" fill="{PANEL}" stroke="{BORDER_PILL}" stroke-width="2"/>')
 
-        seg_zones: list[list[str]] = [[] for _ in range(6)]
+        seg_zones: list[list[str]] = [[] for _ in range(8)]
         for b in range(filled_blocks):
             sx = track_x + 4 + b * block_step
-            z = min(5, (b * 6) // total_blocks)
+            z = min(7, (b * 8) // total_blocks)
             seg_zones[z].append(f"M{sx} {ry + 4}h{block_w}v12h-{block_w}z")
         for z, cmds in enumerate(seg_zones):
             if cmds:
-                delay_s = idx * 0.22 + z * 0.12
+                delay_s = idx * 0.16 + z * 0.07
                 parts.append(f'  <path class="lb" style="animation-delay:{delay_s:.2f}s" d="{"".join(cmds)}" fill="{col}"/>')
 
         pct_str = f"{pct:.1f}%"
