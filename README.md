@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <strong>3rd-year CSE (AI/ML)</strong> undergrad at AMC Engineering College, Bangalore · <strong>9× Hackathon Winner</strong><br />
+  <strong>3rd-year CSE (AI/ML)</strong> undergrad at AMC Engineering College, Bangalore · <strong>10× Hackathon Winner</strong><br />
   Turning research into deployable products across <strong>AI &amp; Vision</strong>, <strong>AR/XR</strong>, <strong>Android</strong> and <strong>Developer Tooling</strong>.
 </p>
 
