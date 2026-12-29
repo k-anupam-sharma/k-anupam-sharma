@@ -8,9 +8,12 @@ Zero external Python dependencies required.
 from __future__ import annotations
 
 import calendar
+import collections
 import datetime as dt
+import hashlib
 import json
 import os
+import random
 import re
 import urllib.request
 from pathlib import Path
@@ -652,6 +655,212 @@ def build_languages_svg(data: dict) -> str:
 '''
 
 
+def _safe_neighbors(
+    pos: tuple[int, int],
+    valid: set[tuple[int, int]],
+    blocked: set[tuple[int, int]],
+) -> list[tuple[int, int]]:
+    c, r = pos
+    out = []
+    for dc, dr in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+        np = (c + dc, r + dr)
+        if np in valid and np not in blocked:
+            out.append(np)
+    return out
+
+
+def _open_area(
+    start: tuple[int, int],
+    valid: set[tuple[int, int]],
+    blocked: set[tuple[int, int]],
+    limit: int = 36,
+) -> int:
+    q = collections.deque([start])
+    seen = {start}
+    while q and len(seen) < limit:
+        cur = q.popleft()
+        for nb in _safe_neighbors(cur, valid, blocked):
+            if nb not in seen:
+                seen.add(nb)
+                q.append(nb)
+    return len(seen)
+
+
+def _bfs_path(
+    start: tuple[int, int],
+    goal: tuple[int, int],
+    valid: set[tuple[int, int]],
+    blocked: set[tuple[int, int]],
+    rng: random.Random,
+) -> list[tuple[int, int]] | None:
+    if start == goal:
+        return []
+    q = collections.deque([start])
+    parent: dict[tuple[int, int], tuple[int, int] | None] = {start: None}
+    dirs = [(1, 0), (-1, 0), (0, 1), (0, -1)]
+    while q:
+        cur = q.popleft()
+        rng.shuffle(dirs)
+        for dc, dr in dirs:
+            np = (cur[0] + dc, cur[1] + dr)
+            if np in parent or np not in valid or np in blocked:
+                continue
+            parent[np] = cur
+            if np == goal:
+                path = [np]
+                while parent[path[-1]] is not None and parent[path[-1]] != start:
+                    path.append(parent[path[-1]])  # type: ignore[arg-type]
+                path.reverse()
+                return path
+            q.append(np)
+    return None
+
+
+def _fmt_pct(val: float) -> str:
+    s = f"{val:.2f}".rstrip("0").rstrip(".")
+    return s or "0"
+
+
+def plan_snake_path(
+    valid_cells: set[tuple[int, int]],
+    food_levels: dict[tuple[int, int], int],
+    seed: int,
+    init_len: int = 4,
+    max_len: int = 12,
+    max_ticks: int = 420,
+) -> tuple[list[list[tuple[int, int]]], list[tuple[tuple[int, int], int]]]:
+    """
+    Simulate a self-avoiding snake that moves semi-randomly across valid_cells
+    and eats all glowing contribution points in food_levels.
+    """
+    base_starts = []
+    for r in range(7):
+        for c in range(init_len - 1, 14):
+            seg = [(c - i, r) for i in range(init_len)]
+            if all(p in valid_cells for p in seg) and not any(p in food_levels for p in seg):
+                base_starts.append(seg)
+    if not base_starts:
+        for r in range(7):
+            for c in range(init_len - 1, 52):
+                seg = [(c - i, r) for i in range(init_len)]
+                if all(p in valid_cells for p in seg):
+                    base_starts.append(seg)
+                    break
+            if base_starts:
+                break
+
+    if not base_starts:
+        return [], []
+
+    if food_levels:
+        min_food_c = min(c for c, _ in food_levels)
+        near_starts = [s for s in base_starts if min_food_c - 10 <= s[0][0] <= min_food_c - 2]
+        if near_starts:
+            base_starts = near_starts
+
+    total_food = len(food_levels)
+    grow_every = max(1, total_food // max(1, max_len - init_len))
+
+    best_frames: list[list[tuple[int, int]]] = []
+    best_eaten: list[tuple[tuple[int, int], int]] = []
+
+    for attempt in range(10):
+        rng = random.Random(seed + attempt * 9973)
+        body = list(rng.choice(base_starts))
+        target_len = init_len
+        remaining = set(food_levels.keys())
+        frames: list[list[tuple[int, int]]] = [list(body)]
+        eaten_events: list[tuple[tuple[int, int], int]] = []
+        eaten_count = 0
+
+        def step_to(next_pos: tuple[int, int]) -> None:
+            nonlocal target_len, eaten_count
+            body.insert(0, next_pos)
+            if next_pos in remaining:
+                remaining.remove(next_pos)
+                eaten_count += 1
+                eaten_events.append((next_pos, len(frames)))
+                if target_len < max_len and eaten_count % grow_every == 0:
+                    target_len += 1
+            while len(body) > target_len:
+                body.pop()
+            frames.append(list(body))
+
+        def random_safe_move() -> tuple[int, int] | None:
+            blocked = set(body[:-1]) if len(body) >= target_len else set(body)
+            nbs = _safe_neighbors(body[0], valid_cells, blocked)
+            if not nbs:
+                return None
+            scored = [(_open_area(nb, valid_cells, blocked | {nb}), nb) for nb in nbs]
+            max_area = max(a for a, _ in scored)
+            good = [nb for a, nb in scored if a >= max(max_area - 6, min(max_area, 10))]
+            return rng.choice(good or nbs)
+
+        while remaining and len(frames) < max_ticks:
+            head = body[0]
+            blocked = set(body[:-1]) if len(body) >= target_len else set(body)
+
+            rem_list = list(remaining)
+            weights = [1.0 / ((abs(c - head[0]) + abs(r - head[1]) + 1.0) ** 2.2) for c, r in rem_list]
+            target = rng.choices(rem_list, weights=weights, k=1)[0]
+
+            dist = abs(target[0] - head[0]) + abs(target[1] - head[1])
+            if dist >= 4 and rng.random() < 0.08:
+                wander = random_safe_move()
+                if wander is not None:
+                    step_to(wander)
+                    continue
+
+            path = _bfs_path(head, target, valid_cells, blocked, rng)
+            if not path:
+                found = False
+                rem_list.sort(key=lambda p: abs(p[0] - head[0]) + abs(p[1] - head[1]))
+                for alt in rem_list[:8]:
+                    path = _bfs_path(head, alt, valid_cells, blocked, rng)
+                    if path:
+                        found = True
+                        break
+                if not found:
+                    mv = random_safe_move()
+                    if mv is None:
+                        break
+                    step_to(mv)
+                    continue
+
+            max_chunk = min(len(path), rng.randint(2, 8)) if len(path) > 4 else len(path)
+            for nxt in path[:max_chunk]:
+                if len(frames) >= max_ticks:
+                    break
+                cur_blocked = set(body[:-1]) if len(body) >= target_len else set(body)
+                if nxt in cur_blocked:
+                    break
+                # Avoid stepping into a dead-end pocket when more food remains
+                if len(remaining) > 1:
+                    next_blocked = cur_blocked | {nxt}
+                    if not _safe_neighbors(nxt, valid_cells, next_blocked):
+                        mv = random_safe_move()
+                        if mv is not None:
+                            step_to(mv)
+                        break
+                step_to(nxt)
+
+        for _ in range(min(6, max(0, max_ticks - len(frames)))):
+            mv = random_safe_move()
+            if mv is None:
+                break
+            step_to(mv)
+
+        if len(eaten_events) > len(best_eaten) or (
+            len(eaten_events) == len(best_eaten) and (not best_frames or len(frames) < len(best_frames))
+        ):
+            best_frames = frames
+            best_eaten = eaten_events
+        if not remaining:
+            break
+
+    return best_frames, best_eaten
+
+
 def build_activity_svg(data: dict) -> str:
     w, h = 1200, 224
     weeks = data["weeks"][-52:]
@@ -666,9 +875,12 @@ def build_activity_svg(data: dict) -> str:
     parts.append(svg_px_text(24, grid_y + 3 * step, "WED", scale=2, fill=MUTED, gap=2))
     parts.append(svg_px_text(24, grid_y + 5 * step, "FRI", scale=2, fill=MUTED, gap=2))
 
-    level_cmds: list[list[str]] = [[] for _ in range(5)]
-    active_twinkles: list[list[list[str]]] = [[[] for _ in range(4)] for _ in range(5)]
+    valid_cells: set[tuple[int, int]] = set()
+    food_levels: dict[tuple[int, int], int] = {}
+    empty_cmds: list[str] = []
+    static_twinkles: list[list[list[str]]] = [[[] for _ in range(4)] for _ in range(5)]
     active_days = 0
+
     for wi, wk in enumerate(weeks):
         x = grid_x + wi * step
         for d_str, cnt, lvl in wk:
@@ -678,20 +890,126 @@ def build_activity_svg(data: dict) -> str:
             row_sun0 = (wd + 1) % 7
             y = grid_y + row_sun0 * step
             c_idx = min(4, max(0, lvl))
-            cmd = f"M{x} {y}h{cell_sz}v{cell_sz}h-{cell_sz}z"
-            if c_idx == 0:
-                level_cmds[0].append(cmd)
-            else:
-                b_idx = (wi + row_sun0) % 4
-                active_twinkles[c_idx][b_idx].append(cmd)
+            valid_cells.add((wi, row_sun0))
+            empty_cmds.append(f"M{x} {y}h{cell_sz}v{cell_sz}h-{cell_sz}z")
+            if c_idx > 0:
+                food_levels[(wi, row_sun0)] = c_idx
 
-    if level_cmds[0]:
-        parts.append(f'  <path d="{"".join(level_cmds[0])}" fill="{HEAT_COLORS[0]}"/>')
+    fp = ",".join(f"{c}:{r}:{food_levels[(c, r)]}" for c, r in sorted(food_levels))
+    seed = int(hashlib.sha256(fp.encode("utf-8")).hexdigest()[:12], 16)
+    frames, eaten_events = plan_snake_path(valid_cells, food_levels, seed=seed, init_len=4, max_len=12)
+    eaten_tick_map = {pos: tick for pos, tick in eaten_events}
+
+    if empty_cmds:
+        parts.append(f'  <path d="{"".join(empty_cmds)}" fill="{PANEL}"/>')
+
+    # Any uneaten glowing cells keep their original twinkling heatmap buckets
+    for (wi, row_sun0), lvl in food_levels.items():
+        if (wi, row_sun0) not in eaten_tick_map:
+            px = grid_x + wi * step
+            py = grid_y + row_sun0 * step
+            b_idx = (wi + row_sun0) % 4
+            static_twinkles[lvl][b_idx].append(f"M{px} {py}h{cell_sz}v{cell_sz}h-{cell_sz}z")
     for c_idx in range(1, 5):
         for b_idx in range(4):
-            cmds = active_twinkles[c_idx][b_idx]
+            cmds = static_twinkles[c_idx][b_idx]
             if cmds:
                 parts.append(f'  <path class="hm{b_idx}" d="{"".join(cmds)}" fill="{HEAT_COLORS[c_idx]}"/>')
+
+    snake_style = ""
+    if frames:
+        n_ticks = len(frames)
+        step_sec = 0.14
+        play_sec = n_ticks * step_sec
+        respawn_sec = 1.6
+        total_sec = round(play_sec + respawn_sec, 2)
+        play_ratio = play_sec / total_sec
+
+        css_rules: list[str] = []
+
+        # Glowing cells twinkle via parent <g class="hm{b}"> and get eaten cleanly via fd{idx}
+        for idx, (pos, tick) in enumerate(eaten_events):
+            lvl = food_levels[pos]
+            px = grid_x + pos[0] * step
+            py = grid_y + pos[1] * step
+            b_idx = (pos[0] + pos[1]) % 4
+            cls = f"fd{idx}"
+            parts.append(
+                f'  <g class="hm{b_idx}"><rect class="{cls}" x="{px}" y="{py}" '
+                f'width="{cell_sz}" height="{cell_sz}" fill="{HEAT_COLORS[lvl]}"/></g>'
+            )
+            eat_pct = (tick / n_ticks) * play_ratio * 100.0
+            before_pct = max(0.0, eat_pct - 0.04)
+            fade_start = min(99.0, (play_ratio + 0.015) * 100.0)
+            css_rules.append(
+                f".{cls}{{animation:{cls} {total_sec:.2f}s linear infinite}}"
+                f"@keyframes {cls}{{0%,{_fmt_pct(before_pct)}%{{opacity:1}}"
+                f"{_fmt_pct(eat_pct)}%,{_fmt_pct(fade_start)}%{{opacity:0}}100%{{opacity:1}}}}"
+            )
+
+        max_seen_len = max(len(b) for b in frames)
+        seg_spec = [
+            (WHITE, 14, 0),
+            (CYAN, 14, 0),
+            (CYAN, 14, 0),
+            (CYAN, 14, 0),
+            (CYAN_MID, 12, 1),
+            (CYAN_MID, 12, 1),
+            (CYAN_MID, 12, 1),
+            (CYAN_DIM, 10, 2),
+            (CYAN_DIM, 10, 2),
+            (CYAN_DIM, 10, 2),
+            (CYAN_DEEP, 8, 3),
+            (CYAN_DEEP, 8, 3),
+        ]
+
+        # Unique class names sn0..sn11 so they never collide with pixel_card_shell's .s0..s3
+        for s_idx in range(max_seen_len - 1, -1, -1):
+            col, sz, off = seg_spec[min(s_idx, len(seg_spec) - 1)]
+            cls = f"sn{s_idx}"
+            if s_idx == 0:
+                parts.append(
+                    f'  <g class="{cls}">'
+                    f'<rect width="{cell_sz}" height="{cell_sz}" fill="{col}"/>'
+                    f'<rect x="3" y="4" width="2" height="2" fill="{BG}"/>'
+                    f'<rect x="9" y="4" width="2" height="2" fill="{BG}"/>'
+                    f'</g>'
+                )
+            else:
+                parts.append(
+                    f'  <rect class="{cls}" x="{off}" y="{off}" width="{sz}" height="{sz}" fill="{col}"/>'
+                )
+
+            stops: list[str] = []
+            prev_state: tuple[int, int, int] | None = None
+            first_state: tuple[int, int, int] | None = None
+            for t_idx, body in enumerate(frames):
+                if s_idx < len(body):
+                    c, r = body[s_idx]
+                    st = (grid_x + c * step, grid_y + r * step, 1)
+                else:
+                    c, r = body[-1]
+                    st = (grid_x + c * step, grid_y + r * step, 0)
+                if first_state is None:
+                    first_state = st
+                if st != prev_state:
+                    pct = (t_idx / n_ticks) * play_ratio * 100.0
+                    vis = f";opacity:{st[2]}" if (prev_state is None or prev_state[2] != st[2]) else ""
+                    stops.append(f"{_fmt_pct(pct)}%{{transform:translate({st[0]}px,{st[1]}px){vis}}}")
+                    prev_state = st
+
+            if prev_state is not None:
+                pause_pct = min(99.5, play_ratio * 100.0)
+                stops.append(f"{_fmt_pct(pause_pct)}%{{transform:translate({prev_state[0]}px,{prev_state[1]}px);opacity:0}}")
+            if first_state is not None:
+                stops.append(f"100%{{transform:translate({first_state[0]}px,{first_state[1]}px);opacity:{first_state[2]}}}")
+
+            css_rules.append(
+                f".{cls}{{animation:{cls} {total_sec:.2f}s steps(1,end) infinite;transform-box:view-box}}"
+                f"@keyframes {cls}{{{''.join(stops)}}}"
+            )
+
+        snake_style = "  <style>\n    " + "\n    ".join(css_rules) + "\n  </style>\n"
 
     sx = 1022
     sw = 154
@@ -705,7 +1023,7 @@ def build_activity_svg(data: dict) -> str:
     parts.append(svg_px_text(sx + 14, 176, f"{active_days} DAYS", scale=2, fill=CYAN, gap=2))
 
     return f'''<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" fill="none" xmlns="http://www.w3.org/2000/svg">
-{chr(10).join(parts)}
+{snake_style}{chr(10).join(parts)}
 </svg>
 '''
 
